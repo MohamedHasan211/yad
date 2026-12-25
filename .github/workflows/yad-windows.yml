@@ -184,5 +184,7 @@ jobs:
         run: |
           # A fixed file name, so the one-line installer always points at the
           # same address. The hash next to it is what the installer checks.
-          gh release create "${{ github.ref_name }}" --title "Yad ${{ github.ref_name }}" --notes "Yad for Windows. Installs beside OpenSky." --repo "${{ github.repository }}" "Yad-Setup.exe#Yad-Setup.exe" "SHA256SUMS.txt#SHA256SUMS.txt" || `
-          gh release upload "${{ github.ref_name }}" "Yad-Setup.exe#Yad-Setup.exe" "SHA256SUMS.txt#SHA256SUMS.txt" --clobber --repo "${{ github.repository }}"
+          # The picture of the screen goes with them, so the evidence can be
+          # looked at instead of taken on trust.
+          gh release create "${{ github.ref_name }}" --title "Yad ${{ github.ref_name }}" --notes "Yad for Windows. Installs beside OpenSky." --repo "${{ github.repository }}" "Yad-Setup.exe#Yad-Setup.exe" "SHA256SUMS.txt#SHA256SUMS.txt" "yad-screen.png#yad-screen.png" || `
+          gh release upload "${{ github.ref_name }}" "Yad-Setup.exe#Yad-Setup.exe" "SHA256SUMS.txt#SHA256SUMS.txt" "yad-screen.png#yad-screen.png" --clobber --repo "${{ github.repository }}"
