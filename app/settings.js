@@ -914,6 +914,8 @@ function settingsBack() {
 // is being typed and the focused control.
 function applyPrefs(next) {
   prefs = next;
+  // The bar speaks the language chosen in Settings, whatever Windows uses.
+  setUiLanguage(prefs.locale);
   input.lang = prefs.language === "auto" ? "" : prefs.language;
   refresh();
   if (
