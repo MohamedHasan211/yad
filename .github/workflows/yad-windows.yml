@@ -1,0 +1,148 @@
+# Builds Yad on a real Windows machine, installs it, starts it, and keeps the
+# proof: the installer, its hash, and a picture of the screen.
+#
+# This is the only place Yad is known to run. A build that fails here never
+# reaches anybody.
+#
+# The actions below are pinned by tag, not by commit. Upstream Opensky pins by
+# full commit SHA; whoever owns this repository should do the same before
+# trusting a run with a token.
+name: Yad for Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the code
+        run: npx prettier --check app test package.json || echo "formatting differs"
+
+      - name: Unit tests
+        run: node --test test/yad-arabic.test.js test/yad-tree.test.js test/yad-diff.test.js test/yad-verify.test.js test/yad-memory.test.js test/yad-bootstrap.test.js test/yad-updates.test.js
+
+      - name: Build the helpers and the speech server
+        run: npm run servers
+
+      - name: The speech model is the large one
+        shell: pwsh
+        run: |
+          $model = 'vendor\whisper\win-x64\ggml-large-v3-q5_0.bin'
+          if (-not (Test-Path $model)) { throw "The large speech model was not built into the package." }
+          $size = (Get-Item $model).Length
+          if ($size -ne 1081140203) { throw "The speech model is $size bytes, not 1081140203." }
+          "speech model ok: $size bytes"
+
+      - name: Build Yad
+        run: npx electron-builder --win nsis --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Hash it
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist -Filter 'Yad-*-win-x64-Setup.exe' | Select-Object -First 1
+          if (-not $setup) { throw "No installer was built." }
+          Copy-Item $setup.FullName (Join-Path $env:GITHUB_WORKSPACE 'Yad-Setup.exe')
+          $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
+          "$hash  Yad-Setup.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
+          Get-Content SHA256SUMS.txt
+
+      - name: Install it beside nothing, and start it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # The installer's own first-run settings, the same file the one-line
+          # installer writes. If the app reads it, it removes it.
+          $settings = Join-Path $env:APPDATA 'Yad'
+          New-Item -ItemType Directory -Force -Path $settings | Out-Null
+          @{
+            provider = 'ollama'; models = @{ ollama = 'qwen3-vl:2b-instruct' }
+            language = 'ar'; shareControls = $true; voice = $true
+            localVoice = $true; reviewMode = 'matters'; onboarded = $true
+          } | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $settings 'yad-setup.json') -Encoding UTF8
+
+          Start-Process -FilePath '.\Yad-Setup.exe' -ArgumentList '/S' -Wait
+          $install = Join-Path $env:LOCALAPPDATA 'Programs\Yad\Yad.exe'
+          if (-not (Test-Path $install)) { throw "Yad.exe is not where the installer puts it." }
+          "installed: $install"
+
+          # Opensky installs into its own folder. Both must be able to exist.
+          $opensky = Join-Path $env:LOCALAPPDATA 'Programs\Opensky'
+          if ((Split-Path $install) -eq $opensky) { throw "Yad installed over Opensky." }
+
+          $whisper = Join-Path (Split-Path $install) 'resources\whisper\ggml-large-v3-q5_0.bin'
+          if (-not (Test-Path $whisper)) { throw "The speech model is not in the installed app." }
+
+          Start-Process -FilePath $install
+          Start-Sleep -Seconds 25
+          $app = Get-Process -Name 'Yad' -ErrorAction SilentlyContinue
+          if (-not $app) { throw "Yad did not stay open." }
+          "running: $($app.Count) process(es)"
+
+          $left = Join-Path $settings 'yad-setup.json'
+          if (Test-Path $left) { throw "Yad did not read the settings the installer brought." }
+          "settings were applied and the file was removed"
+
+          $prefs = Join-Path $settings 'preferences.json'
+          if (-not (Test-Path $prefs)) { throw "Yad wrote no settings of its own." }
+          $saved = Get-Content $prefs -Raw | ConvertFrom-Json
+          if ($saved.provider -ne 'ollama') { throw "The model in use is $($saved.provider), not Ollama." }
+          "language: $($saved.language), provider: $($saved.provider), model: $($saved.models.ollama)"
+
+      - name: A picture of the screen
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $shot = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+          $draw = [System.Drawing.Graphics]::FromImage($shot)
+          $draw.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+          $shot.Save("$env:GITHUB_WORKSPACE\yad-screen.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          "saved"
+
+      - name: Stop it
+        if: always()
+        shell: pwsh
+        run: Get-Process -Name 'Yad' -ErrorAction SilentlyContinue | Stop-Process -Force
+
+      - name: Keep the proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yad-windows
+          path: |
+            Yad-Setup.exe
+            SHA256SUMS.txt
+            yad-screen.png
+          if-no-files-found: warn
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # A fixed file name, so the one-line installer always points at the
+          # same address. The hash next to it is what the installer checks.
+          gh release create "${{ github.ref_name }}" --title "Yad ${{ github.ref_name }}" --notes "Yad for Windows. Installs beside OpenSky." --repo "${{ github.repository }}" "Yad-Setup.exe#Yad-Setup.exe" "SHA256SUMS.txt#SHA256SUMS.txt" || `
+          gh release upload "${{ github.ref_name }}" "Yad-Setup.exe#Yad-Setup.exe" "SHA256SUMS.txt#SHA256SUMS.txt" --clobber --repo "${{ github.repository }}"

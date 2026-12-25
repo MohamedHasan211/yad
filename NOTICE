@@ -1,0 +1,40 @@
+Yad
+===
+
+Yad is a modified copy of Opensky.
+
+    Opensky — https://github.com/saadkamal/opensky
+    Copyright (c) 2026 Saad Kamal and Opensky contributors
+    MIT License
+
+The original LICENSE file is kept in this repository unchanged, as the MIT
+License requires, and this notice travels with every copy and every binary.
+
+What Yad changes, all of it in this repository:
+
+  app/yad/                     new code, five pieces (below)
+  app/controls/windows-helper.cs   reads a richer accessibility tree on Windows
+  app/controls/windows.js          accepts it, and the window title with it
+  app/controls/guard.js            uses that tree for what the model is told,
+                                   and checks typed text against the field
+  app/yad/screen.js, hints.js      the tree as items and as text for the model
+  app/zoom.js                      sends only the part of the screen that changed
+  app/whisper.js, app/local-services.js   large-v3 speech model, Egyptian Arabic
+  app/updates.js                   never takes Opensky's releases
+  app/main.js                      wires the five pieces in
+  package.json                     Yad's name, installer and file names
+  install/install-yad.ps1          the one-line installer
+  .github/workflows/yad-windows.yml  builds and starts it on a real Windows
+
+The five pieces:
+
+  1. app/yad/arabic.js, tree.js, screen.js, hints.js — the accessibility tree
+     first, and Arabic that survives comparison and right-to-left layout.
+  2. app/whisper.js, app/local-services.js — ggml-large-v3-q5_0 for Egyptian
+     Arabic speech, with a vocabulary prompt.
+  3. app/yad/diff.js, app/zoom.js — only the part of the screen that changed.
+  4. app/yad/verify.js — did the click or the typing actually happen.
+  5. app/yad/memory.js — the controls this person uses every day.
+
+Nothing else was rewritten. The engine, the screens and the guards are
+Opensky's, under the same licence.
