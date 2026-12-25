@@ -12,7 +12,7 @@ const releases = [
     prerelease: false,
     assets: [
       {
-        name: "Opensky-0.9.15-win-x64-Setup.exe",
+        name: "Yad-0.9.15-win-x64-Setup.exe",
         browser_download_url: "https://example.invalid/x.exe",
         size: 1024,
         digest: "sha512:" + "A".repeat(88),
@@ -21,11 +21,11 @@ const releases = [
   },
 ];
 
-test("Yad does not update itself from Opensky's releases", () => {
+test("Yad does not update itself from Yad's releases", () => {
   assert.equal(selfUpdate, false);
 });
 
-test("the update code itself is untouched, so Opensky still updates", () => {
+test("the update code itself is untouched, so Yad still updates", () => {
   // The lock lives outside the updater. Editing the updater is what would
   // break Opensky's own behaviour and its own tests.
   const source = fs.readFileSync(

@@ -88,7 +88,7 @@ test("after a click on the bar, the keyboard goes back to the app they were in",
   assert.deepEqual(state.raised, [60]);
 });
 
-test("right after Opensky starts, that's the app with the window on top", async () => {
+test("right after Yad starts, that's the app with the window on top", async () => {
   const state = opened(1, { top: 70 });
   await state.restore();
   assert.deepEqual(state.raised, [70]);

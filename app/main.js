@@ -776,7 +776,7 @@ function tellNews() {
   if (quietOpen) return void (quietOpen = false);
   if (config.asksLess === false)
     return ui("offer", {
-      title: tr("Opensky asks less now"),
+      title: tr("Yad asks less now"),
       text: tr(
         "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
       ),
@@ -784,17 +784,18 @@ function tellNews() {
       left: { label: tr("Change"), act: "settings", page: "ask" },
       right: { label: tr("OK"), act: "dismiss" },
     });
-  if (updates.shouldTell(config.automaticUpdates))
+  // A fork that never checks by itself must not ask consent to check.
+  if (yadUpdates.selfUpdate && updates.shouldTell(config.automaticUpdates))
     return ui("offer", {
       ...(updates.installs()
         ? {
-            title: tr("Opensky keeps itself up to date"),
+            title: tr("Yad keeps itself up to date"),
             text: tr(
               "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
             ),
           }
         : {
-            title: tr("Opensky checks for updates"),
+            title: tr("Yad checks for updates"),
             text: tr(
               "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
             ),
@@ -809,12 +810,12 @@ function tellNews() {
   ui("offer", {
     ...(updates.ready
       ? {
-          title: tr("Opensky {version} is ready", { version }),
+          title: tr("Yad {version} is ready", { version }),
           text: tr("It restarts in a few seconds and keeps your settings."),
           right: { label: tr("Restart"), act: "update:restart" },
         }
       : {
-          title: tr("Opensky {version} is available", { version }),
+          title: tr("Yad {version} is available", { version }),
           text: tr("This copy can’t update itself. Download the new one."),
           right: { label: tr("View release"), act: "update:page" },
         }),
@@ -994,7 +995,7 @@ handle("startAtLogin", (enabled) => {
 handle("openLink", (address) => {
   const url = URL.parse(address);
   if (url?.protocol !== "https:" || url.username || url.password)
-    throw Error("Opensky only opens secure web addresses.");
+    throw Error("Yad only opens secure web addresses.");
   return shell.openExternal(url.href);
 });
 handle("openSetup", (step) => setup.open(step));
@@ -1058,7 +1059,7 @@ handle("connector", async () => {
       {
         space: "There isn’t enough free space for the ChatGPT connector.",
         changed:
-          "The ChatGPT connector didn’t arrive intact, so Opensky threw it away. Try again.",
+          "The ChatGPT connector didn’t arrive intact, so Yad threw it away. Try again.",
       }[error.kind] ||
         "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
     );
@@ -1135,7 +1136,7 @@ handle("connect", async (choice) => {
         if (!available.some((m) => m.id === model))
           throw Error(
             (await codex.inspect()).outdated
-              ? "This model needs a newer ChatGPT connector. Press Switch, then ChatGPT, and Opensky adds it."
+              ? "This model needs a newer ChatGPT connector. Press Switch, then ChatGPT, and Yad adds it."
               : "Select an available ChatGPT vision model in Settings.",
           );
       } else if (checkLocal) {
@@ -1173,7 +1174,7 @@ handle("connect", async (choice) => {
   // “Never ask” was a choice for the AI they had. Say that it ended.
   if (next.reviewMode !== before)
     end("notice", {
-      title: tr("Opensky asks again"),
+      title: tr("Yad asks again"),
       text: tr(
         "You switched AI, so it checks with you before anything that matters.",
       ),
@@ -1263,7 +1264,7 @@ handle("permissions", async (action) => {
     const { signal } = guard;
     try {
       if (!(await testFrame(signal)))
-        throw Error("Opensky couldn’t see the screen.");
+        throw Error("Yad couldn’t see the screen.");
       signal.throwIfAborted();
     } finally {
       checkingComputer = false;
@@ -1286,7 +1287,7 @@ handle("permissions", async (action) => {
     shell.openExternal("ms-settings:privacy-microphone");
   if (action === "help" && linux)
     shell.openExternal(
-      "https://github.com/saadkamal/opensky/blob/main/docs/linux.md",
+      "https://github.com/MohamedHasan211/yad/blob/main/docs/linux.md",
     );
   return permissionState();
 });
@@ -1932,7 +1933,7 @@ function stop(message = "") {
   voice = busy = holding = false;
   visibility?.cancelFocus?.();
   visibility?.restore(false);
-  presence?.setToolTip("Opensky");
+  presence?.setToolTip("Yad");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (blocked) {
@@ -1942,8 +1943,8 @@ function stop(message = "") {
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("Yad · Sharing screen and microphone")
+    : tr("Yad · Listening");
 }
 // Ran without the AI.
 const ranHere = (request) =>
@@ -1983,7 +1984,7 @@ function finish(message, kind = "done") {
   guard.reset(numbers.active, { keepWarm: true });
   restPointer();
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Opensky");
+  presence?.setToolTip(voice ? listeningTip() : "Yad");
   disarm();
   voiceHandoff = undefined;
   placed = undefined;
@@ -2967,7 +2968,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "Opensky-" + Date.now() + ".webm",
+        "Yad-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = localOnly
@@ -3285,7 +3286,7 @@ function connect() {
   // bar stays, with Stop in reach.
   function prepare() {
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("Yad · Working"));
       // A button's name shows below it, in a window of its own. Hyprland fades
       // that out for 0.15 seconds after the bar is gone.
       const named =
@@ -3548,7 +3549,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/MohamedHasan211/yad/blob/main/docs/local.md#add-voice-with-whisper",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);
@@ -3624,7 +3625,7 @@ async function startListening(requested, automatic) {
   }
   if (!hearsDirectly() && !whisperLanguage(config.language))
     throw Error(
-      "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.",
+      "Yad can’t turn this language into text on this computer yet. Type instead, or choose another language.",
     );
   if (mac)
     await requestMicrophone(systemPreferences, null).catch((error) => {
@@ -3756,7 +3757,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening Opensky.");
+      if (!previous) throw Error("Focus a window before opening Yad.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");
@@ -3916,7 +3917,7 @@ async function saveLesson(input, current) {
           )
         : error.code
           ? tr(
-              "Couldn’t save the workflow. Check that Opensky can write to its data folder.",
+              "Couldn’t save the workflow. Check that Yad can write to its data folder.",
             )
           : tr(
               "Check the name and steps. Use {{text}} for typing. Escape discards the draft.",

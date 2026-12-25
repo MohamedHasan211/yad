@@ -80,7 +80,7 @@ test("an old Codex is recognized by its own answer", async (t) => {
   }
 });
 
-test("Opensky's own Codex is new enough for the models it suggests", async (t) => {
+test("Yad's own Codex is new enough for the models it suggests", async (t) => {
   const { version } = require("../app/connector");
   const { server, child } = withFakeCodex(t);
   const open = server.open();

@@ -78,7 +78,7 @@ const movesOn = ([step, key, ...more]) =>
   /^(?:tab|down|right)$/.test(key.text) &&
   !more.length;
 const unsure =
-  "Opensky did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.";
+  "Yad did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.";
 const leavesTraces = ({ action }) => /click|^type$/.test(action);
 // What the history says about a request that never got its answer.
 const interrupted =

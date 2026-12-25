@@ -106,7 +106,7 @@ function desktop(t, { locale = "en", gap = 8, access } = {}) {
     move() {},
     click: () => {
       state.sent.push(["click"]);
-      state.clicks++; // Windows counts Opensky's own presses too.
+      state.clicks++; // Windows counts Yad's own presses too.
       state.onClick?.();
     },
   };
@@ -1903,7 +1903,7 @@ test("a result can show while the AI is already answering", async (t) => {
   }
 });
 
-test("Stop while Opensky looks for a late result ends the request", async (t) => {
+test("Stop while Yad looks for a late result ends the request", async (t) => {
   const desk = working(t);
   const client = desk.api.localVoice();
   await desk.api.look();
@@ -2253,7 +2253,7 @@ test("a local reply still requires the original target and an untouched bar", as
   }
 });
 
-test("new speech restores only a bar hidden by Opensky and leaves focus alone", async (t) => {
+test("new speech restores only a bar hidden by Yad and leaves focus alone", async (t) => {
   for (const hiddenByUser of [false, true]) {
     const { desk, client, push } = await spokenRequest(t);
     if (hiddenByUser) desk.bar.hide();
@@ -2296,7 +2296,7 @@ test("a late ChatGPT voice startup error stays quiet after Stop", async (t) => {
   const pending = Promise.withResolvers();
   const session = desk.api.chatVoice({ voiceReady: () => pending.promise });
   desk.api.stop();
-  pending.reject(Error("Sign in with ChatGPT in Opensky Settings."));
+  pending.reject(Error("Sign in with ChatGPT in Yad Settings."));
   assert.equal(await session, undefined);
   assert.equal(desk.api.voice, false);
   assert.deepEqual(desk.ended, []);

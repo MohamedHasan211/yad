@@ -71,7 +71,7 @@ test("a scope is explicit and never changes the meaning of an old label or typed
     action: "click",
     name: "Sign in now",
   });
-  assert.deepEqual(browserCommand("Opensky, browser in May > click Edit"), {
+  assert.deepEqual(browserCommand("Yad, browser in May > click Edit"), {
     action: "click",
     name: "Edit",
     scope: "May",

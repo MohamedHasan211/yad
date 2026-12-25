@@ -87,14 +87,14 @@ function trouble(message, { connection, platform, tr, original = message }) {
       right: { label: "Settings", act: "settings", page: "voice" },
     },
     microphone: {
-      title: "Opensky can’t hear you",
-      text: "Check that the microphone is on and that Opensky may use it. You can still type.",
+      title: "Yad can’t hear you",
+      text: "Check that the microphone is on and that Yad may use it. You can still type.",
       left: dismiss("Type instead"),
       right: { label: "Turn on", act: "mic" },
     },
     access: {
-      title: "Opensky isn’t allowed to click",
-      text: "Turn on “Click and type” and Opensky will finish this for you.",
+      title: "Yad isn’t allowed to click",
+      text: "Turn on “Click and type” and Yad will finish this for you.",
       left: dismiss("Not now"),
       right: { label: "Turn on", act: "setup:access" },
     },
@@ -113,7 +113,7 @@ function trouble(message, { connection, platform, tr, original = message }) {
     },
     outdated: {
       title: "ChatGPT needs a newer connector",
-      text: "The one on {computer} is too old for this model. Opensky adds its own and leaves yours as it is.",
+      text: "The one on {computer} is too old for this model. Yad adds its own and leaves yours as it is.",
       left: dismiss("Not now"),
       right: { label: "Add it", act: "setup:chatgpt" },
     },
@@ -206,11 +206,11 @@ function unanswered(why, effect, tr) {
   return {
     id: timeout ? "timeout" : "cancelled",
     title: tr(
-      timeout ? "No answer, so Opensky stopped" : stopped[effect] || "Stopped",
+      timeout ? "No answer, so Yad stopped" : stopped[effect] || "Stopped",
     ),
     text: tr(
       timeout
-        ? "Opensky waits 24 seconds, then cancels to be safe."
+        ? "Yad waits 24 seconds, then cancels to be safe."
         : "Everything is still as it was, in case you cancelled by accident.",
     ),
     left: dismiss(tr("Discard")),
@@ -232,7 +232,7 @@ function unsure(tr, reason, canLook = true) {
     title: tr("Did that work?"),
     text: tr(
       advice[reason] ??
-        "Opensky couldn’t confirm the result. It stopped to avoid a second click.",
+        "Yad couldn’t confirm the result. It stopped to avoid a second click.",
     ),
     ...(canLook
       ? {

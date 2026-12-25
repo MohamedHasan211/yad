@@ -372,8 +372,8 @@ test("Windows bounds unresponsive helpers and doesn't take silence for a no", as
 test("reading Windows buttons starts one ready-made program", () => {
   const at = (root) => helperPath("x64", root + "\\app\\controls");
   assert.equal(
-    at("C:\\Programs\\Opensky\\resources\\app.asar"),
-    "C:\\Programs\\Opensky\\resources\\controls\\opensky-controls.exe",
+    at("C:\\Programs\\Yad\\resources\\app.asar"),
+    "C:\\Programs\\Yad\\resources\\controls\\opensky-controls.exe",
   );
   assert.equal(
     at("C:\\code\\opensky"),

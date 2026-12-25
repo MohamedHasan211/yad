@@ -237,7 +237,7 @@ test("only the click on Allow is free while a question is open", async () => {
   await assert.rejects(ask(null, true), /target changed/);
 });
 
-test("keys don't follow a click the person made right after Opensky's", async () => {
+test("keys don't follow a click the person made right after Yad's", async () => {
   // Another window is in front before Opensky looks at the result. Everything
   // looks calm by then, but the sentence was meant for the first one.
   const after = async (clicks, hand) => {
@@ -267,7 +267,7 @@ test("keys don't follow a click the person made right after Opensky's", async ()
   assert.equal((await after(2, { keys: false }))[0], false);
 });
 
-test("clicking another box while Opensky types stops the rest", async () => {
+test("clicking another box while Yad types stops the rest", async () => {
   const desk = desktop();
   await desk.look();
   await desk.guard.before(type, fine);
@@ -307,7 +307,7 @@ test("keys from a second answer don't follow the person's click either", async (
   await desk.guard.before(type, fine);
 });
 
-test("typing right after Opensky's input holds the rest back", async () => {
+test("typing right after Yad's input holds the rest back", async () => {
   for (const [strokes, own, stopped] of [
     [1, {}, true],
     // A Mac counts Opensky's own shortcut as one press.
@@ -325,7 +325,7 @@ test("typing right after Opensky's input holds the rest back", async () => {
   }
 });
 
-test("scrolling doesn't make Opensky forget the person's click", async () => {
+test("scrolling doesn't make Yad forget the person's click", async () => {
   const desk = desktop();
   const scroll = { action: "scroll", dy: 100 };
   await desk.look();
@@ -466,7 +466,7 @@ test("the bar may still be fading in the first picture after Allow", async () =>
   await assert.rejects(desk.guard.before(type, fine), changed);
 });
 
-test("clicks before Opensky's latest picture don't count", async () => {
+test("clicks before Yad's latest picture don't count", async () => {
   const desk = desktop();
   desk.clicks = 7;
   await desk.look();
@@ -474,7 +474,7 @@ test("clicks before Opensky's latest picture don't count", async () => {
   await desk.guard.before(type, fine);
 });
 
-test("suggestions open after Opensky's own typing, and Enter follows", async () => {
+test("suggestions open after Yad's own typing, and Enter follows", async () => {
   const desk = desktop();
   await desk.look();
   await desk.guard.before(type, fine);
@@ -1217,7 +1217,7 @@ test("another window, the person's own click and an answered question still end 
   await assert.rejects(stopped.guard.lookAgain(error), /abort/i);
   assert.equal(await stopped.guard.lookAgain(Error("Cancelled")), null);
 });
-test("what the person does while Opensky waits for calm counts too", async () => {
+test("what the person does while Yad waits for calm counts too", async () => {
   const chat = { window: "chat", frame: places.browser, field: search };
   for (const [step, act, ends] of [
     [type, (desk) => desk.clicks++, true],
@@ -1586,7 +1586,7 @@ test("what stands still beside such a button counts if a mistake costs something
   }
 });
 
-test("stopping or taking over still ends it while Opensky watches a lively page", async () => {
+test("stopping or taking over still ends it while Yad watches a lively page", async () => {
   const stopped = await lively();
   stopped.onWait = (waits) => waits === 2 && stopped.guard.reset();
   await assert.rejects(stopped.guard.before(button, fine), /abort/i);
@@ -1670,7 +1670,7 @@ async function clickInto(desk, step = into, more = type) {
   });
 }
 
-test("on X11, text follows Opensky's click on a page that never stands still", async () => {
+test("on X11, text follows Yad's click on a page that never stands still", async () => {
   const desk = await onX11();
   await clickInto(desk);
   await desk.guard.before(type, fine);
@@ -1693,7 +1693,7 @@ const slowly = (desk, act) => {
     return quiet(since);
   };
 };
-test("on X11, what changes while Opensky waits for an answer counts too", async () => {
+test("on X11, what changes while Yad waits for an answer counts too", async () => {
   // A page that never stands still, and one where something changed once.
   const lively = async () => {
     const desk = await onX11();
@@ -1723,7 +1723,7 @@ test("on X11, what changes while Opensky waits for an answer counts too", async 
     else await assert.rejects(result, changed);
   }
 });
-test("on X11, a key pressed after Opensky's click counts even if nothing looks different", async () => {
+test("on X11, a key pressed after Yad's click counts even if nothing looks different", async () => {
   // Tab can go on to a box that shows no ring.
   for (const pressed of [true, false]) {
     const desk = await onX11({ moves: [] });
@@ -1805,7 +1805,7 @@ test("what a stopped request still finds out isn't kept", async () => {
 test("on X11, the text stays back if anything about that click is unclear", async () => {
   for (const [name, act] of Object.entries({
     "the person did something": (d) => (d.touched = performance.now() + 1e6),
-    "they do it while Opensky watches the page": (d) => {
+    "they do it while Yad watches the page": (d) => {
       const from = d.reads;
       d.drawn = (reads) =>
         reads === from + 4 && (d.touched = performance.now() + 1e6);
@@ -1878,7 +1878,7 @@ test("a question about one app is never answered in another", async () => {
   await assert.rejects(desk.guard.before(enter, fine), changed);
 });
 
-test("a link that lights up under Opensky's own pointer can be clicked", async () => {
+test("a link that lights up under Yad's own pointer can be clicked", async () => {
   places.link = box(680, 430, 80, 40);
   const move = { action: "move", x: 500, y: 500 };
   const far = { action: "click", x: 200, y: 700 };

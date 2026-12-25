@@ -277,19 +277,19 @@ test("what the app says before the bar can listen arrives once it can", () => {
   page.send = (...args) => got.push(args);
   const send = mail(page);
   // The bar can be painted, and shown, before its scripts run.
-  send("ui", "offer", { title: "Opensky asks less now" });
+  send("ui", "offer", { title: "Yad asks less now" });
   send("ui", "opened");
   assert.deepEqual(got, []);
   page.emit("did-finish-load");
   send("ui", "busy", true);
   assert.deepEqual(got, [
-    ["ui", "offer", { title: "Opensky asks less now" }],
+    ["ui", "offer", { title: "Yad asks less now" }],
     ["ui", "opened"],
     ["ui", "busy", true],
   ]);
 });
 
-test("Windows keeps Opensky above a full-screen app, not behind the taskbar", () => {
+test("Windows keeps Yad above a full-screen app, not behind the taskbar", () => {
   // Electron puts every level below this one behind the taskbar.
   for (const [platform, level] of [
     ["win32", "pop-up-menu"],

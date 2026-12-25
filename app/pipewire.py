@@ -201,7 +201,7 @@ def pointers(values):
 
 
 def formats():
-    """Pixels Opensky can read, in any size and at most 30 times a second."""
+    """Pixels Yad can read, in any size and at most 30 times a second."""
     kinds = (number(n, ID) for n in (BGRX, BGRX, BGRA))
     sizes = ((1920, 1080), (1, 1), (16384, 16384))
     rates = ((0, 1), (0, 1), (1000, 1))
@@ -218,7 +218,7 @@ def formats():
 
 
 def needs():
-    """Memory Opensky can read, and the pointer's place with each update."""
+    """Memory Yad can read, and the pointer's place with each update."""
     memory = choice(FLAGS, number(1 << MEMORY | 1 << MEMORY_FILE))
     # GNOME adds a picture of the pointer. Leave room for it or there's no place.
     room = (

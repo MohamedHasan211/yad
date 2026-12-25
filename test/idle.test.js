@@ -18,7 +18,7 @@ function desk() {
   return it;
 }
 
-test("after Opensky's own input it waits for the next whole second, once", async () => {
+test("after Yad's own input it waits for the next whole second, once", async () => {
   // The answer comes a moment after the input, whenever Opensky asks.
   for (let later = 20; later < 1000; later += 37) {
     const it = desk();

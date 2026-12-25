@@ -1,6 +1,6 @@
 """GNOME Wayland screen and input through xdg-desktop-portal.
 
-Opensky starts this helper and talks to it over stdin and stdout. Each line is
+Yad starts this helper and talks to it over stdin and stdout. Each line is
 one JSON message. A reply with "bytes" is followed by that many raw bytes.
 GNOME asks the person before a session starts and shows an indicator while it is
 open. Nothing here needs root, a uinput device or a shell extension.
@@ -159,7 +159,7 @@ class Keyboard:
             elif char in keys:
                 codes.append(keys[char][0])
             elif ord(char) < 0x20 or ord(char) == 0x7F:
-                raise ValueError("Opensky can't type control characters.")
+                raise ValueError("Yad can't type control characters.")
             else:
                 return None
         return codes
@@ -178,7 +178,7 @@ class Activity:
 
     GNOME reports how long ago any input arrived, including input we sent. If
     the newest input is later than our own, the person did it. Pointer movement
-    is left to Opensky's distance check, so a bumped mouse doesn't count as a
+    is left to Yad's distance check, so a bumped mouse doesn't count as a
     key press. The pointer position arrives with the next screen frame, so wait
     for it before deciding.
     """
@@ -525,7 +525,7 @@ class Desktop:
     # Commands
 
     def leaving(self, message):
-        """Opensky is about to hide its bar, which covers this part of the display.
+        """Yad is about to hide its bar, which covers this part of the display.
 
         GNOME sends a picture only when something changed, and at most 30 a second.
         The newest one can still show the bar after it's gone, so remember what is
@@ -569,7 +569,7 @@ class Desktop:
         return False
 
     def picture(self, done, fail):
-        """Send the newest picture, once Opensky's bar has left it."""
+        """Send the newest picture, once Yad's bar has left it."""
 
         def ready():
             if self.stopping:

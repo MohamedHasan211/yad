@@ -29,7 +29,7 @@ test("reads which way the system sends an address", () => {
     assert.equal(proxyIn(answer), way, answer);
 });
 
-test("follows the setting while Opensky runs, and only when it changes", async () => {
+test("follows the setting while Yad runs, and only when it changes", async () => {
   const used = [],
     asked = [];
   let answer = "DIRECT";
@@ -117,7 +117,7 @@ test("two addresses at once each go their own way", async () => {
   assert.deepEqual(went, { [all[0]]: "proxy", [all[1]]: "direct" });
 });
 
-test("a program that Opensky starts gets the way out, unless somebody set one", () => {
+test("a program that Yad starts gets the way out, unless somebody set one", () => {
   const to = "http://127.0.0.1:7890";
   assert.deepEqual(proxyVariables({ PATH: "/bin" }, to), {
     HTTPS_PROXY: to,
