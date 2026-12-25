@@ -3,7 +3,7 @@
   "productName": "Yad",
   "version": "1.0.0",
   "private": true,
-  "description": "Yad — control your desktop by voice or text, in Arabic first",
+  "description": "Yad - control your desktop by voice or text, in Arabic first",
   "author": "Saad Kamal and Opensky contributors. Yad changes for Mohamed Hasan.",
   "main": "app/main.js",
   "scripts": {
