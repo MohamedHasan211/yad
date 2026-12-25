@@ -120,9 +120,17 @@ jobs:
           # Quit it, open it again, and the settings must still be there. Until
           # this fix the app only wrote them when a setting changed, so a quit
           # lost everything the installer had set.
-          Stop-Process -Name 'Yad' -Force -ErrorAction SilentlyContinue
-          Start-Sleep -Seconds 5
-          if (Get-Process -Name 'Yad' -ErrorAction SilentlyContinue) { throw "Yad did not close." }
+          # Electron runs several processes under one name, and a forced stop
+          # can leave the last of them for a moment, so wait until none is left.
+          Get-Process -Name 'Yad' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          $gone = $false
+          for ($i = 0; $i -lt 25; $i++) {
+            Start-Sleep -Seconds 1
+            $still = Get-Process -Name 'Yad' -ErrorAction SilentlyContinue
+            if (-not $still) { $gone = $true; break }
+            $still | Stop-Process -Force -ErrorAction SilentlyContinue
+          }
+          if (-not $gone) { throw "Yad did not close within 25 seconds." }
           "closed"
           Start-Process -FilePath $install
           Start-Sleep -Seconds 20
