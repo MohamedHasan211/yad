@@ -4349,6 +4349,11 @@ else
     useConnectorFolder(path.join(app.getPath("userData"), "connector"));
     // Voice works with every model here. Keep the choice of anyone who made one.
     if (whisper) config = { localVoice: true, ...config };
+    // Only now are the saved settings known, so this is the first moment the
+    // windows can speak the language they name instead of the system's own.
+    locale = language(
+      chosenLanguage() || systemLanguages[0] || app.getLocale(),
+    );
     session.defaultSession.setDisplayMediaRequestHandler((req, callback) => {
       if (waylandOnly || req.frame !== bar.webContents.mainFrame)
         return callback(null);
