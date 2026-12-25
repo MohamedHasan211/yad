@@ -33,7 +33,10 @@ function frame(value) {
 }
 
 function tiles(size) {
-  const side = Math.max(1, Math.floor(Math.min(size.width, size.height) / grid));
+  const side = Math.max(
+    1,
+    Math.floor(Math.min(size.width, size.height) / grid),
+  );
   return {
     side,
     cols: Math.ceil(size.width / side),
@@ -113,10 +116,17 @@ function place(box, size, { around = margin } = {}) {
 // Whether a smaller picture is enough, or the whole screen must go.
 function choose(before, after, options = {}) {
   const difference = changed(before, after, options);
-  if (!difference) return { mode: "full", reason: "different-shape", region: null };
-  if (!difference.tiles.length) return { mode: "same", reason: "no-change", region: null };
+  if (!difference)
+    return { mode: "full", reason: "different-shape", region: null };
+  if (!difference.tiles.length)
+    return { mode: "same", reason: "no-change", region: null };
   if (difference.ratio > (options.spread ?? spread))
-    return { mode: "full", reason: "widespread", region: null, ratio: difference.ratio };
+    return {
+      mode: "full",
+      reason: "widespread",
+      region: null,
+      ratio: difference.ratio,
+    };
   const box = union(difference.tiles);
   const share =
     ((box.right - box.left) * (box.bottom - box.top)) /

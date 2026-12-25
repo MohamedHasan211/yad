@@ -1,8 +1,20 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { empty, load, learn, recall, place, limit } = require("../app/yad/memory");
+const {
+  empty,
+  load,
+  learn,
+  recall,
+  place,
+  limit,
+} = require("../app/yad/memory");
 
-const used = { window: "Notepad", name: "حفظ", role: "button", action: "click" };
+const used = {
+  window: "Notepad",
+  name: "حفظ",
+  role: "button",
+  action: "click",
+};
 
 test("one use is not enough to skip the model", () => {
   const data = learn(empty(), used);
@@ -49,12 +61,22 @@ test("a remembered control is only used where exactly one carries that name", ()
   const bounds = { width: 1000, height: 500 };
   const one = {
     bounds,
-    controls: [{ name: "حفظ", role: "button", x: 10, y: 10, width: 100, height: 40 }],
+    controls: [
+      { name: "حفظ", role: "button", x: 10, y: 10, width: 100, height: 40 },
+    ],
   };
   const step = place(one, entry, bounds);
-  assert.deepEqual(step.step, { action: "click", effect: "none", x: 60, y: 60 });
+  assert.deepEqual(step.step, {
+    action: "click",
+    effect: "none",
+    x: 60,
+    y: 60,
+  });
   const two = { bounds, controls: [...one.controls, ...one.controls] };
   assert.equal(place(two, entry, bounds), null);
-  const renamed = { bounds, controls: [{ ...one.controls[0], name: "حفظ باسم" }] };
+  const renamed = {
+    bounds,
+    controls: [{ ...one.controls[0], name: "حفظ باسم" }],
+  };
   assert.equal(place(renamed, entry, bounds), null);
 });

@@ -40,7 +40,11 @@ function sane(entry) {
   if (!entry || typeof entry !== "object") return false;
   if (typeof entry.name !== "string" || !entry.name.trim()) return false;
   if (entry.name.length > 200) return false;
-  if (!["click", "double_click", "right_click", "type", "open"].includes(entry.action))
+  if (
+    !["click", "double_click", "right_click", "type", "open"].includes(
+      entry.action,
+    )
+  )
     return false;
   if (!Number.isFinite(entry.count) || entry.count < 1) return false;
   if (typeof entry.window !== "string") return false;
@@ -51,7 +55,8 @@ function sane(entry) {
 // the file can be edited, and a broken entry must never become a click.
 function load(value) {
   const data = empty();
-  if (!value || typeof value !== "object" || !Array.isArray(value.entries)) return data;
+  if (!value || typeof value !== "object" || !Array.isArray(value.entries))
+    return data;
   const seen = new Set();
   for (const entry of value.entries) {
     if (!sane(entry)) continue;
@@ -120,7 +125,11 @@ function recall(data, { window, request, action = "click", exact = false }) {
     // Clicking without asking a model is only for the control's own name, said
     // on its own: "حفظ", never "احفظ المستند باسم تاني".
     if (exact && normalize(entry.name) !== wanted) continue;
-    if (!best || how > best.score || (how === best.score && entry.count > best.entry.count))
+    if (
+      !best ||
+      how > best.score ||
+      (how === best.score && entry.count > best.entry.count)
+    )
       best = { entry, score: how };
   }
   return best;
@@ -155,4 +164,15 @@ function center(control, bounds) {
   };
 }
 
-module.exports = { version, limit, empty, load, learn, recall, place, key, sane, trim };
+module.exports = {
+  version,
+  limit,
+  empty,
+  load,
+  learn,
+  recall,
+  place,
+  key,
+  sane,
+  trim,
+};

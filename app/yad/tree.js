@@ -10,7 +10,13 @@
 // model can answer "click_control ref e7" and Yad clicks the same element it
 // described. Nothing here reads the screen.
 
-const { normalize, score, hasArabic, screenDirection, rows } = require("./arabic");
+const {
+  normalize,
+  score,
+  hasArabic,
+  screenDirection,
+  rows,
+} = require("./arabic");
 
 const roles = {
   button: "button",
@@ -38,7 +44,10 @@ const maxChars = 7000;
 function clean(value, limit = 120) {
   if (typeof value !== "string") return "";
   // One line each, so a control can never look like a new instruction.
-  const line = value.replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim();
+  const line = value
+    .replace(/[\u0000-\u001F\u007F]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   return line.length > limit ? line.slice(0, limit - 1) + "…" : line;
 }
 
@@ -63,7 +72,8 @@ function label(item) {
 // together here so a ref can never point at a different control later.
 function build(snapshot, { rtl, max = maxItems, chars = maxChars } = {}) {
   const controls = Array.isArray(snapshot?.controls) ? snapshot.controls : [];
-  const rightToLeft = rtl === undefined ? screenDirection(controls) === "rtl" : !!rtl;
+  const rightToLeft =
+    rtl === undefined ? screenDirection(controls) === "rtl" : !!rtl;
   const lines = [];
   const refs = new Map();
   let count = 0;
@@ -88,7 +98,9 @@ function build(snapshot, { rtl, max = maxItems, chars = maxChars } = {}) {
   function finish(list, map, truncated) {
     const title = clean(snapshot?.title ?? "", 80);
     const head =
-      'WINDOW ' + JSON.stringify(title) + (rightToLeft ? " · reads right to left" : "");
+      "WINDOW " +
+      JSON.stringify(title) +
+      (rightToLeft ? " · reads right to left" : "");
     const body = list.join("\n");
     const text = [head, body].filter(Boolean).join("\n");
     return {
@@ -104,7 +116,7 @@ function build(snapshot, { rtl, max = maxItems, chars = maxChars } = {}) {
 // The instruction that goes with the tree. Kept short: a small model follows
 // two or three sentences better than a page.
 const rules =
-  "The list below is the accessibility tree of the window in front: what Windows itself reports about each control. Trust it over the picture for names, text and states, and prefer it for anything in Arabic. Click a listed control with {\"action\":\"click_control\",\"ref\":\"eN\"}. Use coordinates only for what the list does not describe. In a window that reads right to left, the first control of a row is the rightmost.";
+  'The list below is the accessibility tree of the window in front: what Windows itself reports about each control. Trust it over the picture for names, text and states, and prefer it for anything in Arabic. Click a listed control with {"action":"click_control","ref":"eN"}. Use coordinates only for what the list does not describe. In a window that reads right to left, the first control of a row is the rightmost.';
 
 const fallback =
   "No controls were reported for this window. Read the picture instead, and be careful with Arabic letters: copy a word only when it is clear.";

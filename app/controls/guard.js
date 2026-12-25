@@ -608,7 +608,9 @@ class Guard {
     // checked against the field itself afterwards.
     this.treeItems = tree ? controls : null;
     if (tree)
-      return treeHints(controls, capture.refs, { buttonsOnly: this.scope?.active });
+      return treeHints(controls, capture.refs, {
+        buttonsOnly: this.scope?.active,
+      });
     return hints(controls, capture.refs, { buttonsOnly: this.scope?.active });
   }
   // The connector keeps this closure locally alongside the pending model

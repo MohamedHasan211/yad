@@ -34,28 +34,52 @@ test("a click that changed nothing is not confirmed", () => {
 });
 
 test("without a picture the answer is unknown, never failed", () => {
-  assert.equal(judge({ step: click, before: {}, after: {} }).reason, "cannot-tell");
+  assert.equal(
+    judge({ step: click, before: {}, after: {} }).reason,
+    "cannot-tell",
+  );
 });
 
 test("typed text must appear in the tree", () => {
-  const tree = (value) => ({ controls: [{ role: "edit", name: "الاسم", value }] });
+  const tree = (value) => ({
+    controls: [{ role: "edit", name: "الاسم", value }],
+  });
   const before = { frame: frame(50, 50), tree: tree("") };
-  const after = { frame: paint(before.frame, 0, 0, 50, 50), tree: tree("محمد") };
-  assert.equal(judge({ step: { action: "type", text: "محمد", x: 500, y: 500 }, before, after }).reason, "text-appeared");
+  const after = {
+    frame: paint(before.frame, 0, 0, 50, 50),
+    tree: tree("محمد"),
+  };
+  assert.equal(
+    judge({
+      step: { action: "type", text: "محمد", x: 500, y: 500 },
+      before,
+      after,
+    }).reason,
+    "text-appeared",
+  );
 });
 
 test("text that never arrived stops the run", () => {
-  const tree = (value) => ({ controls: [{ role: "edit", name: "الاسم", value }] });
+  const tree = (value) => ({
+    controls: [{ role: "edit", name: "الاسم", value }],
+  });
   const before = { frame: frame(50, 50), tree: tree("") };
   const after = { frame: frame(50, 50), tree: tree("") };
-  const result = judge({ step: { action: "type", text: "محمد", x: 500, y: 500 }, before, after });
+  const result = judge({
+    step: { action: "type", text: "محمد", x: 500, y: 500 },
+    before,
+    after,
+  });
   assert.equal(result.ok, false);
   assert.equal(result.reason, "text-missing");
 });
 
 test("a field that hides its text is judged by the picture alone", () => {
   const before = { frame: frame(50, 50), tree: { controls: [] } };
-  const after = { frame: paint(before.frame, 0, 0, 50, 50), tree: { controls: [] } };
+  const after = {
+    frame: paint(before.frame, 0, 0, 50, 50),
+    tree: { controls: [] },
+  };
   const result = judge({
     step: { action: "type", text: "secret", x: 500, y: 500 },
     before,
@@ -71,7 +95,10 @@ test("drawing and waiting are never failures", () => {
 });
 
 test("the report to the person is in their language", () => {
-  assert.match(report({ ok: false, reason: "no-change" }, { arabic: true }), /الشاشة/);
+  assert.match(
+    report({ ok: false, reason: "no-change" }, { arabic: true }),
+    /الشاشة/,
+  );
   assert.match(report({ ok: false, reason: "no-change" }), /screen/);
   assert.equal(report({ ok: true }), "");
 });

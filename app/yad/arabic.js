@@ -12,7 +12,8 @@
 const marks = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
 const bidi = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
 const numerals = /[\u0660-\u0669\u06F0-\u06F9]/g;
-const rtlLetters = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const rtlLetters =
+  /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 const ltrLetters = /[A-Za-z\u00C0-\u024F\u0370-\u058F]/;
 
 function digit(ch) {
@@ -41,7 +42,24 @@ function normalize(value) {
 // Arabic builds words from a root with prefixes and suffixes: a person says
 // "احفظ" for the button Windows calls "حفظ". Comparing the bare stem makes the
 // two the same word without a dictionary.
-const prefixes = ["ال", "وال", "بال", "كال", "فال", "لل", "و", "ف", "ب", "ك", "ل", "ا", "ي", "ت", "ن", "م"];
+const prefixes = [
+  "ال",
+  "وال",
+  "بال",
+  "كال",
+  "فال",
+  "لل",
+  "و",
+  "ف",
+  "ب",
+  "ك",
+  "ل",
+  "ا",
+  "ي",
+  "ت",
+  "ن",
+  "م",
+];
 const suffixes = ["ه", "ها", "هم", "كم", "نا", "ين", "ون", "ات", "ان", "يه"];
 
 function stem(word) {
@@ -157,9 +175,7 @@ function rows(items, { rtl = false } = {}) {
   const out = [];
   for (const { item, center } of placed) {
     const row = out.at(-1);
-    const limit = row
-      ? Math.min(row.height, item.height) / 2
-      : 0;
+    const limit = row ? Math.min(row.height, item.height) / 2 : 0;
     if (row && Math.abs(center - row.center) <= limit) {
       row.items.push(item);
       row.height = Math.min(row.height, item.height);

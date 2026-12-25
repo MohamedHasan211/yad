@@ -39,7 +39,11 @@ function items(snapshot, bounds) {
   )
     return out;
   for (const control of snapshot.controls.slice(0, most)) {
-    if (!roles.has(control?.role) || typeof control.id !== "string" || !control.id)
+    if (
+      !roles.has(control?.role) ||
+      typeof control.id !== "string" ||
+      !control.id
+    )
       continue;
     const name = cleanName(control.name);
     const { x, y, width, height } = control;

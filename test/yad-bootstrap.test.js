@@ -27,14 +27,23 @@ test("a person's own settings are never overwritten", () => {
 });
 
 test("only the listed settings can arrive", () => {
-  const chosen = pick({ ...handed, key: "sk-secret", customBaseUrl: "http://x", run: "calc" });
+  const chosen = pick({
+    ...handed,
+    key: "sk-secret",
+    customBaseUrl: "http://x",
+    run: "calc",
+  });
   assert.equal("key" in chosen, false);
   assert.equal("customBaseUrl" in chosen, false);
   assert.equal("run" in chosen, false);
 });
 
 test("a broken value is dropped, not passed on", () => {
-  const chosen = pick({ language: "arabic!", shareControls: "yes", provider: "x".repeat(40) });
+  const chosen = pick({
+    language: "arabic!",
+    shareControls: "yes",
+    provider: "x".repeat(40),
+  });
   assert.deepEqual(chosen, {});
 });
 

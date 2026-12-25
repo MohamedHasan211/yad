@@ -43,17 +43,23 @@ test("a different size is not a diff", () => {
 
 test("a frame that is not a frame is refused, not compared", () => {
   assert.equal(changed(null, frame(10, 10)), null);
-  assert.equal(changed({ width: 10, height: 10, bytes: Buffer.alloc(4) }, frame(10, 10)), null);
+  assert.equal(
+    changed({ width: 10, height: 10, bytes: Buffer.alloc(4) }, frame(10, 10)),
+    null,
+  );
 });
 
 test("a place on the screen stays inside it", () => {
   const size = { width: 100, height: 100 };
-  assert.deepEqual(place({ left: 0, top: 0, right: 100, bottom: 100 }, size, { around: 0 }), {
-    x: 0,
-    y: 0,
-    w: 1000,
-    h: 1000,
-  });
+  assert.deepEqual(
+    place({ left: 0, top: 0, right: 100, bottom: 100 }, size, { around: 0 }),
+    {
+      x: 0,
+      y: 0,
+      w: 1000,
+      h: 1000,
+    },
+  );
   const edge = place({ left: 90, top: 90, right: 100, bottom: 100 }, size);
   assert.ok(edge.x + edge.w <= 1000);
   assert.ok(edge.y + edge.h <= 1000);

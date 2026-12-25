@@ -65,16 +65,10 @@ test("a row is read from the side the language starts on", () => {
   ];
   assert.deepEqual(
     rows(items, { rtl: true }).map((row) => row.map((item) => item.name)),
-    [
-      ["field", "label"],
-      ["next"],
-    ],
+    [["field", "label"], ["next"]],
   );
   assert.deepEqual(
     rows(items).map((row) => row.map((item) => item.name)),
-    [
-      ["label", "field"],
-      ["next"],
-    ],
+    [["label", "field"], ["next"]],
   );
 });

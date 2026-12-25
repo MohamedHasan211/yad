@@ -19,8 +19,7 @@ const text = (limit) => (value) =>
   typeof value === "string" && value.length > 0 && value.length <= limit;
 
 const checks = {
-  provider: (value) =>
-    typeof value === "string" && /^[a-z]{2,16}$/.test(value),
+  provider: (value) => typeof value === "string" && /^[a-z]{2,16}$/.test(value),
   models: (value) =>
     !!value &&
     typeof value === "object" &&

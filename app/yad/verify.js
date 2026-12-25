@@ -173,7 +173,10 @@ const messages = {
 
 function report(result, { arabic = false } = {}) {
   if (!result || result.ok) return "";
-  if (!arabic) return messages[result.reason] ?? "That step did not go through, so I stopped.";
+  if (!arabic)
+    return (
+      messages[result.reason] ?? "That step did not go through, so I stopped."
+    );
   return (
     {
       "no-change": "الشاشة ما اتغيرتش بعد الخطوة دي، فوقفت بدل ما أكررها.",

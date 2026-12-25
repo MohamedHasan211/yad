@@ -76,7 +76,9 @@ function snapshotData(value, named, tree = false) {
   return {
     window: value.window,
     controls,
-    ...(tree && typeof value.title === "string" ? { title: value.title.slice(0, 120) } : {}),
+    ...(tree && typeof value.title === "string"
+      ? { title: value.title.slice(0, 120) }
+      : {}),
     ...(value.truncated && { truncated: true }),
   };
 }
@@ -432,7 +434,10 @@ function createKeys(
     // The wider tree: fields, labels and what they hold. Only asked for when a
     // model is about to be given the window instead of a picture of it.
     async tree(signal) {
-      const reply = await ask({ self: process.pid, named: true, tree: true }, signal);
+      const reply = await ask(
+        { self: process.pid, named: true, tree: true },
+        signal,
+      );
       return signal?.aborted ? null : snapshotData(reply?.view, true, true);
     },
     // Only use an already running helper. A failed probe is final.

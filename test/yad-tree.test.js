@@ -5,9 +5,36 @@ const { build, find, ambiguous, rules } = require("../app/yad/tree");
 const snapshot = {
   title: "مستند بلا عنوان",
   controls: [
-    { id: "a".repeat(64), role: "edit", name: "بحث", x: 200, y: 10, width: 120, height: 24, value: "", focused: true, editable: true },
-    { id: "b".repeat(64), role: "button", name: "إرسال", x: 10, y: 10, width: 60, height: 24 },
-    { id: "c".repeat(64), role: "text", name: "جاهز", x: 10, y: 100, width: 60, height: 20 },
+    {
+      id: "a".repeat(64),
+      role: "edit",
+      name: "بحث",
+      x: 200,
+      y: 10,
+      width: 120,
+      height: 24,
+      value: "",
+      focused: true,
+      editable: true,
+    },
+    {
+      id: "b".repeat(64),
+      role: "button",
+      name: "إرسال",
+      x: 10,
+      y: 10,
+      width: 60,
+      height: 24,
+    },
+    {
+      id: "c".repeat(64),
+      role: "text",
+      name: "جاهز",
+      x: 10,
+      y: 100,
+      width: 60,
+      height: 20,
+    },
   ],
 };
 
@@ -24,9 +51,36 @@ test("the tree is text, with one ref for each control", () => {
 test("a value and a state are said in words", () => {
   const tree = build({
     controls: [
-      { id: "a".repeat(64), role: "edit", name: "الاسم", x: 0, y: 0, width: 10, height: 10, value: "محمد" },
-      { id: "b".repeat(64), role: "checkbox", name: "تذكرني", x: 0, y: 40, width: 10, height: 10, state: true },
-      { id: "c".repeat(64), role: "button", name: "موافق", x: 0, y: 80, width: 10, height: 10, disabled: true },
+      {
+        id: "a".repeat(64),
+        role: "edit",
+        name: "الاسم",
+        x: 0,
+        y: 0,
+        width: 10,
+        height: 10,
+        value: "محمد",
+      },
+      {
+        id: "b".repeat(64),
+        role: "checkbox",
+        name: "تذكرني",
+        x: 0,
+        y: 40,
+        width: 10,
+        height: 10,
+        state: true,
+      },
+      {
+        id: "c".repeat(64),
+        role: "button",
+        name: "موافق",
+        x: 0,
+        y: 80,
+        width: 10,
+        height: 10,
+        disabled: true,
+      },
     ],
   });
   assert.match(tree.text, /value="محمد"/);
@@ -37,7 +91,15 @@ test("a value and a state are said in words", () => {
 test("a control name can never look like a new line of instructions", () => {
   const tree = build({
     controls: [
-      { id: "a".repeat(64), role: "button", name: "اضغط\nهنا\r\n\u0007", x: 0, y: 0, width: 10, height: 10 },
+      {
+        id: "a".repeat(64),
+        role: "button",
+        name: "اضغط\nهنا\r\n\u0007",
+        x: 0,
+        y: 0,
+        width: 10,
+        height: 10,
+      },
     ],
   });
   assert.equal(tree.text.split("\n").length, 2);
@@ -74,8 +136,24 @@ test("finding a control by what the person said", () => {
 test("the same word twice is ambiguous on purpose", () => {
   const two = {
     controls: [
-      { id: "a".repeat(64), role: "button", name: "موافق", x: 0, y: 0, width: 10, height: 10 },
-      { id: "b".repeat(64), role: "button", name: "موافق", x: 0, y: 40, width: 10, height: 10 },
+      {
+        id: "a".repeat(64),
+        role: "button",
+        name: "موافق",
+        x: 0,
+        y: 0,
+        width: 10,
+        height: 10,
+      },
+      {
+        id: "b".repeat(64),
+        role: "button",
+        name: "موافق",
+        x: 0,
+        y: 40,
+        width: 10,
+        height: 10,
+      },
     ],
   };
   assert.equal(ambiguous(find(two, "موافق")), true);
