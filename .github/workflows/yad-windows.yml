@@ -34,7 +34,13 @@ jobs:
         run: npm ci
 
       - name: Check the code
-        run: npx prettier --check app test package.json || echo "formatting differs"
+        shell: pwsh
+        run: |
+          npx prettier --check app test package.json
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::error::Formatting check failed. Run 'npx prettier --write app test package.json' and commit the result."
+            exit $LASTEXITCODE
+          }
 
       - name: Unit tests
         run: node --test test/yad-arabic.test.js test/yad-tree.test.js test/yad-diff.test.js test/yad-verify.test.js test/yad-memory.test.js test/yad-bootstrap.test.js test/yad-updates.test.js
