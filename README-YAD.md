@@ -96,6 +96,14 @@ updated by running the installer line again, which keeps its settings.
 the way the Settings window does, and never touches a person's own settings once
 they exist.
 
+## What is not in this copy
+
+Opensky's demo videos, wallpapers, screenshots and the design screen pictures
+(`docs/demo`, `docs/wallpapers`, `docs/screenshots`, `docs/benchmarks`,
+`design/screens`) are left out to keep this repository small enough to hand over.
+The code, the tests and the build are complete; the documentation that links to
+those pictures fails its own link test because of it.
+
 ## Build it
 
 ```powershell

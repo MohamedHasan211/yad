@@ -224,7 +224,7 @@ const vocabulary = {
   // Yad: an Egyptian speaks to a computer in dialect, and the app names are
   // what a model mis-hears most ("كروم" becomes "كرم"). Nouns only, so an
   // echoed hint can never be run as a command.
-  ar: "كروم، يوتيوب، واتساب، إكسيل، وورد، فولدر، الديسكتوب، سطح المكتب، المتصفح، الإعدادات، التحميلات، التقويم، الآلة الحاسبة، البريد.",
+  ar: "كروم، يوتيوب، واتساب، إكسيل، وورد، الإعدادات، التحميلات، سطح المكتب.",
   hi: "डेस्कटॉप, कैलकुलेटर, ब्राउज़र, ईमेल, सेटिंग्स, कैलेंडर।",
   ja: "デスクトップ、電卓、ブラウザ、メール、設定、カレンダー。",
   ko: "데스크톱, 계산기, 브라우저, 메일, 설정, 달력.",

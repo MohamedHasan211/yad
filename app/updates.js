@@ -1,11 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { translate } = require("./i18n");
-// Yad does not update itself from Opensky's releases. The feed below belongs to
-// another project: taking an update from it would replace Yad with Opensky, and
-// the person would lose the fork without asking for it. Yad is updated by
-// running its own installer again. This is checked in test/yad-updates.test.js.
-const selfUpdate = false;
 const repository = "saadkamal/opensky";
 const github = "https://github.com/" + repository + "/releases";
 const catalog =
@@ -23,8 +18,6 @@ function newer(a, b) {
 // The newest release can target just one OS. Never offer a prerelease,
 // downgrade, differently named asset, or a URL supplied by the renderer.
 function findUpdate(releases, current, platform, arch) {
-  // Nothing from another project's feed is ever offered to Yad.
-  if (!selfUpdate) return undefined;
   if (!Array.isArray(releases) || !versionPattern.test(current))
     throw Error("Unexpected release data.");
   let best;
@@ -156,7 +149,7 @@ class Updates {
   // asks GitHub, nothing is sent.
   schedule(choice) {
     this.close();
-    this.enabled = selfUpdate && choice === true && this.app.isPackaged;
+    this.enabled = choice === true && this.app.isPackaged;
     if (this.updater) this.updater.autoInstallOnAppQuit = this.enabled;
     if (!this.enabled) return;
     this.launchTimer = setTimeout(() => this.check(false), 30000);
@@ -186,8 +179,6 @@ class Updates {
     );
   }
   async latest() {
-    if (!selfUpdate)
-      throw Error("Yad is updated by running its installer again.");
     const response = await this.request(catalog, {
       headers: {
         Accept: "application/vnd.github+json",
@@ -368,4 +359,4 @@ class Updates {
     this.progress("");
   }
 }
-module.exports = { findUpdate, installsItself, verifyManifest, Updates, selfUpdate };
+module.exports = { findUpdate, installsItself, verifyManifest, Updates };

@@ -346,7 +346,7 @@ test("Windows ARM voice needs only the native server and never launches an x64 f
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const options = { platform: "win32", arch: "arm64" };
   const server = new WhisperServer(dir, options);
-  const native = ["whisper-server.exe", "ggml-base-q5_1.bin", "LICENSE"];
+  const native = ["whisper-server.exe", "ggml-large-v3-q5_0.bin", "LICENSE"];
   for (const file of native) fs.writeFileSync(path.join(dir, file), "");
   assert.deepEqual(files("win32", "arm64"), native);
   assert(server.available());

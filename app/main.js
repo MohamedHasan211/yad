@@ -56,6 +56,7 @@ const {
 const { LocalCommands, folders, programs, validate } = require("./commands");
 const yadDiff = require("./yad/diff");
 const yadSetup = require("./yad/bootstrap");
+const yadUpdates = require("./yad/update-policy");
 const yadVerify = require("./yad/verify");
 const yadMemory = require("./yad/memory");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
@@ -821,7 +822,14 @@ function tellNews() {
     left: { label: tr("Later"), act: "update:later" },
   });
 }
+// Yad has no feed of its own. Checking would reach Opensky's releases and
+// offer to replace this copy with the original.
+const yadUpdateNote = () =>
+  /^ar/i.test(config.language ?? "")
+    ? "يد بيتحدّث بتشغيل سطر التسطيب تاني."
+    : "Yad updates by running its installer line again.";
 async function checkForUpdates() {
+  if (!yadUpdates.selfUpdate) return end("note", yadUpdateNote());
   await updates.check();
 }
 function write(next) {
@@ -858,7 +866,8 @@ function change(name, value) {
     throw Error("Turn on Voice first.");
   write(next);
   if (name === "oneWindow" || name === "shareControls") request = undefined;
-  if (name === "automaticUpdates") updates.schedule(value);
+  if (name === "automaticUpdates")
+    updates.schedule(yadUpdates.selfUpdate ? value : false);
   if (name === "show") applyPresence();
   // These shape a session, so the next request starts a new one.
   if (
@@ -4047,7 +4056,7 @@ ipcMain.on("next", (event, act, updateRequest) => {
   }
   if (act === "daily:off") return void change("automaticUpdates", false);
   if (act === "update:later") return updates.later();
-  if (act === "update:page") return updates.page();
+  if (act === "update:page") return end("note", yadUpdateNote());
   if (act === "update:restart") return updates.restart();
   if (act === "practice" || act === "practice:last") {
     if (
@@ -4133,8 +4142,10 @@ async function run(input, command) {
     // instead of asking a model. Only when the request is exactly that
     // control's name and the control is on the screen right now, alone.
     if (!step && !target && command === undefined && yadAccessibility()) {
-      const recalled = await yadRecall(input, token);
-      if (recalled) return end("reply", recalled);
+      // A remembered click that fails for any reason leaves the request to the
+      // model, exactly as if Yad had not remembered it.
+      const recalled = await yadRecall(input, token).catch(() => null);
+      if (recalled) return finish(recalled, "done");
     }
     // Only grant a release window to Enter already held at submission.
     // A button submit or a later keypress must use the normal input guard.
@@ -4432,7 +4443,8 @@ else
       });
     presence = new Presence({ state: presenceState, choose, open: show, tr });
     applyPresence();
-    if (!waylandOnly) updates.schedule(config.automaticUpdates);
+    if (!waylandOnly && yadUpdates.selfUpdate)
+      updates.schedule(config.automaticUpdates);
     // macOS activates the app on its first launch. That must not reveal a
     // login start; a later Dock click still opens the bar.
     app.on("activate", (_, visible) => {
