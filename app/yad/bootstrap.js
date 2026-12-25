@@ -19,7 +19,8 @@ const text = (limit) => (value) =>
   typeof value === "string" && value.length > 0 && value.length <= limit;
 
 const checks = {
-  provider: (value) => typeof value === "string" && /^[a-z]{2,16}$/.test(value),
+  provider: (value) =>
+    typeof value === "string" && /^[a-z]{2,16}$/.test(value),
   models: (value) =>
     !!value &&
     typeof value === "object" &&
@@ -72,15 +73,43 @@ function read(file) {
   }
 }
 
+// Writes the settings where the app keeps its own, the same way it does: a
+// private temporary file on the same volume, then one rename. Nothing is left
+// half written if the power goes.
+function save(config, folder) {
+  const target = path.join(folder, "preferences.json");
+  const staged = target + "." + process.pid + ".tmp";
+  const fd = fs.openSync(staged, "wx", 0o600);
+  try {
+    try {
+      fs.writeFileSync(fd, JSON.stringify(config));
+    } finally {
+      fs.closeSync(fd);
+    }
+    fs.renameSync(staged, target);
+  } catch (error) {
+    fs.rmSync(staged, { force: true });
+    throw error;
+  }
+  return target;
+}
+
 // Reads the file, if there is one, and removes it whatever happens: a half
 // applied setup must not come back on the next start and undo a choice.
+//
+// It also saves the result. The app only writes its settings when somebody
+// changes one, and the file it was handed is gone by then, so settings taken
+// here would live in memory and be lost the moment the app closed.
 function apply(config, { folder, remove = true } = {}) {
   if (!folder) return config;
   const file = path.join(folder, name);
   const incoming = read(file);
   if (incoming === null) return config;
   if (remove) fs.rmSync(file, { force: true });
-  return merge(config, incoming);
+  const next = merge(config, incoming);
+  if (next === config) return config;
+  save(next, folder);
+  return next;
 }
 
-module.exports = { apply, merge, pick, checks, name };
+module.exports = { apply, merge, pick, save, checks, name };
