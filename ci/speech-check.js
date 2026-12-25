@@ -1,15 +1,19 @@
 // Prove the packaged speech server hears Arabic on a real Windows machine.
 //
-// It starts the same whisper-server the app starts, sends a recorded command
-// through the same call the app makes, and compares what came back with the
-// words that were spoken. The microphone is never opened: a runner has none,
-// and this must not be a flaky test.
+// It starts the same whisper-server the app starts and sends a recorded command
+// through the same request the app makes. It posts directly rather than through
+// app/local-services, because that path gives up after 30 seconds — the app's
+// own budget on a laptop — and a runner has no graphics card. The time it took
+// is printed either way, so a slow machine is visible instead of hidden.
+//
+// The microphone is never opened: a runner has none, and this must not be flaky.
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
 const { WhisperServer, programs } = require("../app/whisper");
-const { transcribe, usePackagedWhisper } = require("../app/local-services");
+const { usePackagedWhisper } = require("../app/local-services");
 
 const spoken = "افتح المتصفح وابحث عن حالة الطقس في القاهرة";
+const budget = 30000; // app/local-services.js whisperTimeout
 const folder = path.resolve(
   process.argv[2] ||
     path.join(
@@ -20,14 +24,12 @@ const folder = path.resolve(
       (process.platform === "win32" ? "win" : "mac") + "-" + process.arch,
     ),
 );
-const clip =
-  "data:audio/wav;base64," +
-  readFileSync(
-    path.join(__dirname, "..", "test", "fixtures", "arabic-command.wav"),
-  ).toString("base64");
+const audio = readFileSync(
+  path.join(__dirname, "..", "test", "fixtures", "arabic-command.wav"),
+);
 
 // Whisper writes its own spelling of the same sounds: bare alef, ta marbuta as
-// ha, no diacritics, no punctuation. Compare the letters and the words.
+// ha, no diacritics, no punctuation. Compare the letters.
 function normalize(text) {
   return text
     .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
@@ -66,20 +68,34 @@ async function main() {
   });
   if (!server.available()) throw Error("Incomplete speech files in " + folder);
   usePackagedWhisper(server);
-  const { signal } = new AbortController();
   const started = performance.now();
-  await server.start();
-  const ready = Math.round(performance.now() - started);
-  const text = await transcribe(clip, fetch, signal, "ar");
-  const score = similarity(text, spoken);
-  console.log("spoken:     " + spoken);
-  console.log("transcribed: " + text);
+  const url = await server.start();
   console.log(
-    "match: " +
-      (score * 100).toFixed(1) +
-      "% (server ready in " +
-      ready +
-      " ms)",
+    "server ready in " + Math.round(performance.now() - started) + " ms",
+  );
+
+  const form = new FormData();
+  form.append("file", new Blob([audio], { type: "audio/wav" }), "command.wav");
+  form.append("response_format", "json");
+  form.append("temperature", "0");
+  form.append("language", "ar");
+  form.append("translate", "false");
+  const asked = performance.now();
+  const res = await fetch(url + "/inference", {
+    method: "POST",
+    body: form,
+    redirect: "error",
+    signal: AbortSignal.timeout(600000),
+  });
+  if (!res.ok) throw Error("Whisper returned " + res.status + ".");
+  const { text } = await res.json();
+  const took = Math.round(performance.now() - asked);
+  const score = similarity(text ?? "", spoken);
+  console.log("spoken:      " + spoken);
+  console.log("transcribed: " + (text ?? ""));
+  console.log("match: " + (score * 100).toFixed(1) + "%");
+  console.log(
+    "inference: " + took + " ms (the app's own budget is " + budget + " ms)",
   );
   server.close();
   if (score < 0.85)
