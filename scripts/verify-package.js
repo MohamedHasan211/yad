@@ -117,12 +117,13 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
         ". Install dependencies on the target platform before packaging.",
     );
   if (electronPlatformName === "win32") {
+    const exe = (require("../package.json").productName || "Yad") + ".exe";
     if (cpu === "x64" && ported.length < 2)
       console.warn(
         "Local AI will be slow on Windows for ARM. Run npm run servers:arm64 before a release.",
       );
     for (const [file, machine] of [
-      [join(root, "..", "Opensky.exe"), cpu],
+      [join(root, "..", exe), cpu],
       [binding, cpu],
       [join(root, "llama", "llama-server.exe"), cpu],
       ...require("../app/whisper")
