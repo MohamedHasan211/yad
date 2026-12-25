@@ -117,6 +117,29 @@ jobs:
           if ($saved.provider -ne 'ollama') { throw "The model in use is $($saved.provider), not Ollama." }
           "language: $($saved.language), provider: $($saved.provider), model: $($saved.models.ollama)"
 
+          # Quit it, open it again, and the settings must still be there. Until
+          # this fix the app only wrote them when a setting changed, so a quit
+          # lost everything the installer had set.
+          Stop-Process -Name 'Yad' -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 5
+          if (Get-Process -Name 'Yad' -ErrorAction SilentlyContinue) { throw "Yad did not close." }
+          "closed"
+          Start-Process -FilePath $install
+          Start-Sleep -Seconds 20
+          if (-not (Get-Process -Name 'Yad' -ErrorAction SilentlyContinue)) { throw "Yad did not open again." }
+          $again = Get-Content $prefs -Raw | ConvertFrom-Json
+          if ($again.language -ne 'ar' -or $again.provider -ne 'ollama') {
+            throw "The settings did not survive a restart: $($again.language)/$($again.provider)"
+          }
+          "settings survived a quit and a restart: $($again.language), $($again.provider)"
+
+          # Everything the app needs beside itself.
+          $root = Split-Path $install
+          foreach ($needed in @('ffmpeg.dll', 'resources\whisper\whisper-server.exe', 'resources\controls\opensky-controls.exe')) {
+            if (-not (Test-Path (Join-Path $root $needed))) { throw "Missing from the installed app: $needed" }
+          }
+          "all the files it needs are inside"
+
       - name: A picture of the screen
         shell: pwsh
         continue-on-error: true
