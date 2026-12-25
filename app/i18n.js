@@ -1,3 +1,454 @@
+// Arabic. Yad is built for someone who speaks Egyptian Arabic, so this table
+// is not a courtesy: it is the interface. Every string the app can show is
+// here, and test/yad-language.test.js fails if one goes missing.
+const arabic = {
+  __proto__: null,
+  "A few services use keys like this. Which one is yours from?":
+    "فيه أكتر من خدمة بتستخدم مفاتيح بالشكل ده. مفتاحك بتاع أنهي خدمة؟",
+  "A key is still held down. Press Ctrl, Shift and Alt once, then choose Carry on.":
+    "فيه زرار لسه مضغوط. اضغط Ctrl وShift وAlt مرة واحدة، وبعدين اختار «كمّل».",
+  "A session is active": "فيه جلسة شغالة",
+  "A small helper from OpenAI": "مساعد صغير من OpenAI",
+  "API key": "مفتاح API",
+  Access: "الصلاحيات",
+  "Add Yad to the list": "ضيف يد في القايمة",
+  "Add the ChatGPT connector": "ضيف موصّل ChatGPT",
+  Added: "اتضاف",
+  Allow: "اسمح",
+  "Another app already uses this one. Pick another.":
+    "تطبيق تاني بيستخدم ده. اختار واحد تاني.",
+  Answering: "بجاوب",
+  "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.":
+    "أي حاجة بتتكلم لغة OpenAI API بتشتغل، زي Ollama أو LM Studio أو vLLM.",
+  "Ask Yad": "اسأل يد",
+  "Ask Yad…": "اسأل يد…",
+  "Ask a follow-up…": "اسأل سؤال كمان…",
+  "Ask before": "اسأل قبل",
+  Automatic: "تلقائي",
+  Back: "رجوع",
+  "Best for most people": "الأفضل لأغلب الناس",
+  Both: "الاتنين",
+  "Call it from anywhere": "ناديه من أي مكان",
+  Cancel: "إلغاء",
+  "Can’t see pictures, so it can’t help on screen.":
+    "مابيشوفش الصور، فمش هينفع يساعد على الشاشة.",
+  "Carry on": "كمّل",
+  Change: "غيّر",
+  "ChatGPT is connected": "ChatGPT متوصّل",
+  "ChatGPT isn’t connected yet": "ChatGPT لسه مش متوصّل",
+  "Check again": "اتأكد تاني",
+  "Check now": "اتأكد دلوقتي",
+  "Check the name and steps. Use {{text}} for typing. Escape discards the draft.":
+    "راجع الاسم والخطوات. استخدم {{text}} للكتابة. زرار Escape بيرمي المسودة.",
+  "Check your connection or download a release from GitHub.":
+    "اتأكد من النت، أو نزّل نسخة من GitHub.",
+  Checking: "بيتأكد",
+  "Checking for updates…": "بيدوّر على تحديث…",
+  "Checking…": "بيتأكد…",
+  "Choose a connection in Settings and save before sharing your screen.":
+    "اختار اتصال من الإعدادات واحفظ قبل ما تشارك شاشتك.",
+  "Choose an option for “{name}”?": "اختار حاجة لـ«{name}»؟",
+  "Choose another way": "اختار طريقة تانية",
+  "Choose your AI": "اختار الذكاء اللي هيشتغل",
+  "Click Allow or press {keys}. Voice can’t approve this.":
+    "اضغط «اسمح» أو اضغط {keys}. الصوت ما ينفعش يوافق على ده.",
+  "Click Allow to continue. Voice can’t approve this.":
+    "اضغط «اسمح» عشان تكمّل. الصوت ما ينفعش يوافق على ده.",
+  "Click and type": "دوس واكتب",
+  "Click here?": "دوس هنا؟",
+  "Click the window you want to use on {screen}, then choose Carry on.":
+    "دوس على النافذة اللي عايزها على {screen}، وبعدين اختار «كمّل».",
+  "Click the window you want to use, then choose Carry on.":
+    "دوس على النافذة اللي عايزها، وبعدين اختار «كمّل».",
+  Close: "اقفل",
+  "Close setup": "اقفل الإعداد",
+  Connect: "وصّل",
+  "Connect your own server": "وصّل السيرفر بتاعك",
+  Connected: "متوصّل",
+  Connecting: "بيتوصّل",
+  "Connecting ChatGPT": "بيوصّل ChatGPT",
+  "Connecting to {service}": "بيتوصّل بـ{service}",
+  Continue: "كمّل",
+  "Continue for now": "كمّل دلوقتي",
+  "Continue while it downloads": "كمّل وهو بينزّل",
+  "Copy a picture of your screen?": "أصوّر شاشتك؟",
+  "Couldn’t complete the update": "التحديث ما كمّلش",
+  "Couldn’t find that on your screen.": "مالقيتش ده على شاشتك.",
+  "Couldn’t save the workflow. Check that Yad can write to its data folder.":
+    "ماقدرتش أحفظ الوركفلو. اتأكد إن يد قادر يكتب في مجلد البيانات بتاعه.",
+  "Decide later": "أقرر بعدين",
+  "Delete this?": "أمسح ده؟",
+  "Did that work?": "ده اشتغل؟",
+  "Didn’t catch that. Try again?": "ماسمعتش. تحاول تاني؟",
+  Discard: "ارمي",
+  "Display changed. Ask again.": "الشاشة اتغيرت. اسأل تاني.",
+  Done: "خلص",
+  Download: "نزّل",
+  "Draft discarded. Use up to eight supported steps.":
+    "المسودة اترمت. استخدم ٨ خطوات مدعومة كتير.",
+  "Drag Yad into the list": "اسحب يد جوه القايمة",
+  "Drag to move Yad": "اسحب عشان تحرّك يد",
+  Easily: "بساطة",
+  "Edit the command above. Enter saves it. Escape discards it.":
+    "عدّل الأمر اللي فوق. Enter بيحفظه. Escape بيرميه.",
+  "Edit workflow…": "عدّل الوركفلو…",
+  "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
+    "متشفّر على {computer}. بيتبعت لجوجل بس. في خطتها المجانية، جوجل ممكن تستخدم اللي بتبعته لتحسين منتجاتها.",
+  "Encrypted on {computer}. Only ever sent to the service it belongs to.":
+    "متشفّر على {computer}. بيتبعت للخدمة بتاعته بس.",
+  "Encrypted on {computer}. Only ever sent to {service}, never to Yad.":
+    "متشفّر على {computer}. بيتبعت لـ{service} بس، ومش بيوصل ليد.",
+  "Enough memory": "ذاكرة كفاية",
+  "Enough storage": "مساحة كفاية",
+  "Every click and keystroke": "كل كليكة وكل حرف",
+  Fast: "سريع",
+  "Fast uses more of your plan": "السريع بياخد أكتر من خطتك",
+  "Finish setup": "خلّص الإعداد",
+  "Focus the window, open the bar with your shortcut and type “use this window”.":
+    "ركّز على النافذة، افتح الشريط بالاختصار واكتب «use this window».",
+  "Follow the panel on your desktop.": "اتبع اللوحة اللي على الديسكتوب.",
+  "Follows along as you talk. Costs more.": "بيتابعك وانت بتتكلم. بيكلف أكتر.",
+  "Follows the window you work in": "بيتابع النافذة اللي بتشتغل فيها",
+  "For example: use metric units, and keep emails short.":
+    "مثلاً: استخدم الوحدات المترية، وخلّي الإيميلات قصيرة.",
+  "Free {size} GB, then check again":
+    "فيه {size} جيجا فاضية، وبعدين اتأكد تاني",
+  "Getting Yad {version}": "بينزّل يد {version}",
+  "Go ahead. It’s listening.": "اتفضل. بيرد عليك.",
+  "Good at questions and simple steps. ChatGPT does better at longer tasks.":
+    "شاطر في الأسئلة والخطوات البسيطة. ChatGPT أحسن في المهام الطويلة.",
+  "Heard by {service}": "بيسمعك {service}",
+  "Heard {words}. Now try {phrase}.": "سمعت {words}. جرّب دلوقتي {phrase}.",
+  "Helps your AI find things. Names can include private text.":
+    "بيساعد الذكاء يلاقي الحاجات. الأسماء ممكن تحتوي على كلام خاص.",
+  "Hold Control, Option or Command and press another key with it.":
+    "اضغط Control أو Option أو Command مع زرار تاني.",
+  "How Yad should work with you": "يد يشتغل معاك إزاي",
+  "In {app}.": "جوه {app}.",
+  "Inside “{scope}”.": "جوه «{scope}».",
+  Instructions: "تعليمات",
+  "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.":
+    "بيسألك بس لما يبقى مهم، زي قبل الدفع أو المسح. وتقدر ترجع توافق على كل خطوة.",
+  "It heard you": "سمعك",
+  "It reads your screen and works out the steps. You can switch any time.":
+    "بيقرا شاشتك ويطلّع الخطوات. وتقدر تغيّر في أي وقت.",
+  "It replaces what’s on your clipboard.": "بيستبدل اللي في الكليبورد.",
+  "It restarts in a few seconds and keeps your settings.":
+    "هيعيد التشغيل في كام ثانية وإعداداتك هتفضل.",
+  "Keep it on {computer}": "خلّيه على {computer}",
+  "Keep on": "سيبه شغال",
+  "Keep other windows out of view.": "خلّي النوافذ التانية بره الصورة.",
+  "Keep {keys}": "خلّي {keys}",
+  "Keep {service}": "خلّي {service}",
+  "Key from {variable}": "المفتاح من {variable}",
+  "Key saved on {computer}": "المفتاح محفوظ على {computer}",
+  "Key, only if your server needs one": "مفتاح، بس لو السيرفر محتاج واحد",
+  Language: "اللغة",
+  Later: "بعدين",
+  "Learning · {count}/8": "بيتعلّم · {count}/8",
+  Less: "أقل",
+  "Let Yad hear you": "خلّي يد يسمعك",
+  Listening: "بيسمع",
+  "Live conversation": "محادثة مباشرة",
+  "Look again": "بص تاني",
+  "Looking at your screen": "بيبص على شاشتك",
+  "Looking…": "بيبص…",
+  "Main screen": "الشاشة الرئيسية",
+  Marked: "اتعلّم",
+  Microphone: "المايك",
+  Model: "الموديل",
+  "Model name, if it isn’t listed": "اسم الموديل، لو مش في القايمة",
+  More: "أكتر",
+  "More models": "موديلات أكتر",
+  "Move or rename this?": "أنقل ده ولا أغيّر اسمه؟",
+  "Moving, sending, buying, deleting or recording.":
+    "النقل، الإرسال، الشراء، المسح، أو التسجيل.",
+  "Needs to see the screen and answer quickly": "محتاج يشوف الشاشة ويرد بسرعة",
+  "Needs {size} GB": "محتاج {size} جيجا",
+  "Needs {size} GB free": "محتاج {size} جيجا فاضية",
+  Never: "أبدًا",
+  "No AI yet.": "لسه مفيش ذكاء.",
+  "No answer from this address.": "مفيش رد من العنوان ده.",
+  "No language with that name.": "مفيش لغة بالاسم ده.",
+  "No typing, clicks or recording. Results stay on {computer}.":
+    "مفيش كتابة ولا كليكات ولا تسجيل. النتايج تفضل على {computer}.",
+  Normal: "عادي",
+  "Not accepted": "مش مقبول",
+  "Not now": "مش دلوقتي",
+  "Not set": "مش متظبط",
+  "Not set up yet": "لسه ما اتظبطش",
+  "Nothing answered there. Check that the server is on, allows connections from other computers, and is on the same network.":
+    "مفيش حاجة ردّت هناك. اتأكد إن السيرفر شغال، وبيسمح باتصالات من أجهزة تانية، وعلى نفس الشبكة.",
+  "Nothing found. Only models that can see are listed.":
+    "مالقيتش حاجة. القايمة فيها بس الموديلات اللي بتشوف.",
+  "Nothing found. Try another name.": "مالقيتش حاجة. جرّب اسم تاني.",
+  "Nothing has changed. You can try again or choose another way.":
+    "مفيش حاجة اتغيرت. تقدر تحاول تاني أو تختار طريقة تانية.",
+  "Nothing yet. Check that the right microphone is selected, or skip this.":
+    "لسه مفيش حاجة. اتأكد إن المايك الصح مختار، أو تخطى ده.",
+  "Numbers hidden.": "الأرقام اتخفت.",
+  OK: "تمام",
+  Off: "مقفول",
+  "Off. Yad can explain and point, but can’t click.":
+    "مقفول. يد يقدر يشرح ويشاور، بس مايدوسش.",
+  "Off. Yad can’t find things on your screen.":
+    "مقفول. يد مايقدرش يلاقي حاجة على شاشتك.",
+  On: "شغال",
+  "On your network or online": "على شبكتك أو أونلاين",
+  "On your network or online, if it’s OpenAI compatible.":
+    "على شبكتك أو أونلاين، لو بيتكلم OpenAI.",
+  "On {computer}": "على {computer}",
+  "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.":
+    "مرة كل يوم بيسأل GitHub لو فيه نسخة جديدة. GitHub بيشوف عنوان النت بتاعك، بس مش بيشوف اللي بتقوله أو بتعمله.",
+  "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.":
+    "مرة كل يوم بيجيب النسخ الجديدة من GitHub ويسطبها لما تقفل. GitHub بيشوف عنوان النت بتاعك، بس مش بيشوف اللي بتقوله أو بتعمله.",
+  "One window only": "نافذة واحدة بس",
+  "Only when it matters": "بس لما يبقى مهم",
+  "Only when you ask for something": "بس لما تطلب حاجة",
+  "Open at login": "يفتح مع الويندوز",
+  "Open the guide": "افتح الدليل",
+  "OpenAI, Google, OpenRouter, Vercel and more":
+    "OpenAI وGoogle وOpenRouter وVercel وغيرهم",
+  "OpenAI, Google, OpenRouter, Vercel and more.":
+    "OpenAI وGoogle وOpenRouter وVercel وغيرهم.",
+  "Opening {name}": "بيفتح {name}",
+  "Opens and hides Yad from any app.": "بيفتح ويخفي يد من أي تطبيق.",
+  "Opens in your browser": "بيفتح في المتصفح",
+  "Other apps already use the usual shortcuts. You can choose your own keys in Settings.":
+    "فيه تطبيقات تانية واخدة الاختصارات المعتادة. تقدر تختار مفاتيحك من الإعدادات.",
+  "Other requests can share your screen with {service}.":
+    "طلبات تانية ممكن تشارك شاشتك مع {service}.",
+  "Paste a key": "الصق مفتاح",
+  "Paste your API key": "الصق مفتاح API بتاعك",
+  "Pause when I move the mouse": "قف لما أحرّك الماوس",
+  Paused: "واقف",
+  "Paused · The target changed. Ask again.": "واقف · الهدف اتغير. اسأل تاني.",
+  "Paused. You took over.": "واقف. انت واخد المكان.",
+  "Pay for this?": "تدفع على ده؟",
+  "Pick the best model on your plan": "اختار أحسن موديل في خطتك",
+  "Press + below the list, then choose Yad. Finder shows where it is.":
+    "اضغط + تحت القايمة، وبعدين اختار يد. Finder بيوريك مكانه.",
+  "Press Shift+Tab for {button}.": "اضغط Shift+Tab لـ{button}.",
+  "Press the keys you want": "اضغط المفاتيح اللي عايزها",
+  "Press {keys} together.": "اضغط {keys} مع بعض.",
+  "Press {keys}?": "أضغط {keys}؟",
+  "Private and free. One 1.9 GB download.": "خاص ومجاني. تنزيل واحد ١٫٩ جيجا.",
+  "Private on {computer}": "خاص على {computer}",
+  "Quick commands that skip your AI": "أوامر سريعة من غير الذكاء",
+  "Quit Yad": "اقفل يد",
+  Ready: "جاهز",
+  "Record your screen for {seconds} seconds?": "أسجّل شاشتك {seconds} ثانية؟",
+  "Recording, {now} of {total}": "بيسجّل، {now} من {total}",
+  "Replace text in “{name}”?": "أستبدل النص في «{name}»؟",
+  Restart: "إعادة تشغيل",
+  "Run this command?": "أشغّل الأمر ده؟",
+  "Same keys to hide it. You can pick a different shortcut in Settings.":
+    "نفس المفاتيح بتخفيه. وتقدر تختار اختصار تاني من الإعدادات.",
+  Save: "احفظ",
+  "Saved {workflow}": "اتحفظ {workflow}",
+  "Say what you want, or type it. Yad sees your screen and does the clicking.":
+    "قول اللي عايزه أو اكتبه. يد بيشوف شاشتك ويدوس بنفسه.",
+  "Say {phrase}": "قول {phrase}",
+  "Say “Allow” or “{no}”": "قول «اسمح» أو «{no}»",
+  "Screen access": "الوصول للشاشة",
+  "Screen access is off.": "الوصول للشاشة مقفول.",
+  "Screen to share until you quit": "الشاشة اللي بتتشارك لحد ما تقفل",
+  "Screen {number}": "شاشة {number}",
+  "Screenshot copied": "اللقطة اتنسخت",
+  "Scroll sent": "التمرير اتبعت",
+  "Scroll to the end first": "انزل لآخر الصفحة الأول",
+  "Search languages": "دوّر على لغة",
+  "Search models": "دوّر على موديل",
+  "Search {count} languages": "دوّر في {count} لغة",
+  "See your screen": "يشوف شاشتك",
+  "Send this?": "أبعت ده؟",
+  "Sent to {service} with your requests. Don’t put passwords here.":
+    "بيتبعت لـ{service} مع طلباتك. ماتحطش باسوردات هنا.",
+  "Server address": "عنوان السيرفر",
+  "Set up Yad": "ظبط يد",
+  "Set up again": "ظبطه تاني",
+  Settings: "الإعدادات",
+  "Settings…": "الإعدادات…",
+  "Share button names": "شارك أسماء الأزرار",
+  Shortcut: "الاختصار",
+  "Show Yad in": "وريني يد في",
+  "Sign in": "سجّل الدخول",
+  "Sign in with the account you have. Requests count toward your plan.":
+    "سجّل بحسابك. الطلبات بتتخصم من خطتك.",
+  "Signed in": "متسجّل",
+  Skip: "تخطى",
+  "Slower mouse": "ماوس أبطأ",
+  "Slower. You approve each step.": "أبطأ. انت بتوافق على كل خطوة.",
+  "So you can follow along": "عشان تتابع",
+  "Speech is turned into text on {computer}. The sound is never saved or sent.":
+    "الكلام بيتحول نص على {computer}. الصوت ما بيتحفظش ولا بيتبعت.",
+  Speed: "السرعة",
+  "Start listening": "ابدأ السماع",
+  "Start listening when Yad opens": "يبدأ يسمع لما يد يفتح",
+  "Start using Yad": "ابدأ استخدام يد",
+  "Starting voice…": "بيجهّز الصوت…",
+  "Step {now} of {total}": "خطوة {now} من {total}",
+  Stop: "قف",
+  "Stop listening": "بطّل السماع",
+  "Stop live sharing before showing numbers.":
+    "بطّل المشاركة المباشرة قبل ما تظهر الأرقام.",
+  "Stop the current task and check again.": "وقّف المهمة الحالية واتأكد تاني.",
+  "Stop the session before restarting.": "وقّف الجلسة قبل إعادة التشغيل.",
+  "Stop what Yad is doing, then check for updates again to restart.":
+    "وقّف اللي يد بيعمله، وبعدين اتأكد من التحديثات تاني عشان يعيد التشغيل.",
+  Stopped: "اتوقف",
+  "Stopped. Press Esc again to hide.": "اتوقف. اضغط Esc تاني عشان يختفي.",
+  Suggested: "مقترح",
+  Switch: "غيّر",
+  "Switches as you do": "بيتغير معاك",
+  Testing: "بيجرّب",
+  "Testing…": "بيجرّب…",
+  "That didn’t work": "ده ماشتغلش",
+  "That happened on {computer}. The sound was never saved or sent.":
+    "ده حصل على {computer}. الصوت ما اتحفظش ولا اتبعت.",
+  "That name is taken. Change it or press Escape to discard the draft.":
+    "الاسم ده محجوز. غيّره أو اضغط Escape عشان ترمي المسودة.",
+  "The built-in voice isn’t in the Linux app yet. You can add it with a short guide, or type for now.":
+    "الصوت المدمج لسه مش في نسخة لينكس. تقدر تضيفه بدليل قصير، أو تكتب دلوقتي.",
+  "The download stopped. What’s here is kept. Check your internet connection, then carry on.":
+    "التنزيل وقف. اللي نزل محفوظ. اتأكد من النت وبعدين كمّل.",
+  "The microphone is off": "المايك مقفول",
+  "The one you chose": "اللي انت اخترته",
+  "The screen I’m using": "الشاشة اللي بشتغل عليها",
+  "The test stays on {computer}.": "التجربة بتفضل على {computer}.",
+  "There it is": "أهو ده",
+  "These happen right away, without your AI.":
+    "دي بتحصل على طول، من غير الذكاء.",
+  "Things you can say": "حاجات تقدر تقولها",
+  "This address isn’t encrypted. Fine at home, but others on a shared network could see what’s sent.":
+    "العنوان ده مش مشفّر. عادي في البيت، بس على شبكة مشتركة ممكن حد يشوف اللي بيتبعت.",
+  "This can give access or accept terms.": "ده ممكن يدّي صلاحية أو يقبل شروط.",
+  "This copy can’t update itself. Download the new one.":
+    "النسخة دي ماينفعش تحدّث نفسها. نزّل الجديدة.",
+  "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
+    "الموديل ده محتاج ذاكرة أكتر من اللي في {computer}. ChatGPT أو مفتاح API بيشتغلوا كويس هنا.",
+  "This needs the Yad app for macOS or Windows. Connect Ollama or another server instead.":
+    "ده محتاج تطبيق يد على ماك أو ويندوز. وصّل Ollama أو سيرفر تاني بدله.",
+  "To find the right button": "عشان يلاقي الزرار الصح",
+  "To find the right button, and to check its work":
+    "عشان يلاقي الزرار الصح، ويتأكد إنه اشتغل",
+  "To hear you": "عشان يسمعك",
+  "Try a command like “scroll down” first.": "جرّب أمر زي «scroll down» الأول.",
+  "Try again": "جرّب تاني",
+  "Try it for real": "جرّبه بجد",
+  "Turn off": "اقفله",
+  "Turn on": "شغّله",
+  "Turn on One window only in Settings → More.":
+    "شغّل «نافذة واحدة بس» من الإعدادات ← أكتر.",
+  "Turn on access": "شغّل الصلاحية",
+  "Turn on microphone": "شغّل المايك",
+  "Turn speech into text on {computer}": "حوّل الكلام لنص على {computer}",
+  "Turned into text on {computer}": "بيتحول لنص على {computer}",
+  "Turned off by whoever manages this computer":
+    "متقفّل من اللي بيدير الجهاز ده",
+  "Type browser commands in the bar.": "اكتب أوامر المتصفح في الشريط.",
+  "Type commands, then “review workflow”. Text and clicks become placeholders. Escape discards the draft.":
+    "اكتب الأوامر، وبعدين «review workflow». النصوص والكليكات بتبقى مكانات. Escape بيرمي المسودة.",
+  "Type computer commands in the bar.": "اكتب أوامر الكمبيوتر في الشريط.",
+  "Type for now": "اكتب دلوقتي",
+  "Type instead": "اكتب بدل كده",
+  "Type this?": "أكتب ده؟",
+  "Type workflow learning commands in the bar.":
+    "اكتب أوامر تعليم الوركفلو في الشريط.",
+  "Type your request while One window only is on.":
+    "اكتب طلبك و«نافذة واحدة بس» شغالة.",
+  "Type “learn workflow” followed by a short name.":
+    "اكتب «learn workflow» وبعدها اسم قصير.",
+  "Type “review workflow” or “cancel workflow” first.":
+    "اكتب «review workflow» أو «cancel workflow» الأول.",
+  "Type “use this window” or “check my computer”.":
+    "اكتب «use this window» أو «check my computer».",
+  "Typing only": "كتابة بس",
+  "Update downloaded": "التحديث اتنزّل",
+  Updates: "التحديثات",
+  "Use ChatGPT": "استخدم ChatGPT",
+  "Use Control, Option or Command with another key.":
+    "استخدم Control أو Option أو Command مع زرار تاني.",
+  "Use Ctrl or Alt with another key.": "استخدم Ctrl أو Alt مع زرار تاني.",
+  "Use an API key": "استخدم مفتاح API",
+  "Uses the plan you already have": "بيستخدم الخطة اللي عندك",
+  "Using this window only.": "بيستخدم النافذة دي بس.",
+  "Version {version}": "نسخة {version}",
+  "View release": "شوف الإصدار",
+  Voice: "الصوت",
+  "Voice couldn’t start": "الصوت ماقدرش يبدأ",
+  "Voice couldn’t start. You can skip this and type, then try again later.":
+    "الصوت ماقدرش يبدأ. تقدر تخطى وتكتب، وتجرّب تاني بعدين.",
+  "Voice is off.": "الصوت مقفول.",
+  "Voice needs one more step": "الصوت محتاج خطوة كمان",
+  "Voice on {computer}": "الصوت على {computer}",
+  "Voice through {service}": "الصوت عن طريق {service}",
+  "Waiting for you": "مستنيك",
+  "What you can say": "اللي تقدر تقوله",
+  "Workflow draft discarded.": "مسودة الوركفلو اترمت.",
+  "Workflow learning is unavailable in One window only.":
+    "تعليم الوركفلو مش متاح و«نافذة واحدة بس» شغالة.",
+  Working: "بيشتغل",
+  "Works with keys from these. Choose one to get a key.":
+    "بيشتغل بمفاتيح من دول. اختار واحد تجيب منه مفتاح.",
+  Yad: "يد",
+  "Yad Overlay": "شاشة يد",
+  "Yad acts without checking with you.": "يد بيتصرف من غير ما يسألك.",
+  "Yad asks again": "يد بيسأل تاني",
+  "Yad asks less now": "يد بقى يسأل أقل",
+  "Yad can’t read what this button does. Check the picture first.":
+    "يد مايقدرش يقرا الزرار ده بيعمل إيه. بص على الصورة الأول.",
+  "Yad checks for updates": "يد بيتأكد من التحديثات",
+  "Yad doesn’t recognize this key. It works with keys from":
+    "يد مايعرفش المفتاح ده. بيشتغل بمفاتيح من",
+  "Yad handles each of these for you.": "يد بيتولى كل ده عنك.",
+  "Yad is ready": "يد جاهز",
+  "Yad is up to date": "يد محدّث",
+  "Yad keeps itself up to date": "يد بيحدّث نفسه",
+  "Yad picked {model}. You can change it in Settings.":
+    "يد اختار {model}. تقدر تغيّره من الإعدادات.",
+  "Yad works out who it’s from and suggests a model. You’ll find more in Settings.":
+    "يد يعرف المفتاح بتاع مين ويقترح موديل. هتلاقي أكتر في الإعدادات.",
+  "Yad {version} is available": "يد {version} نزلت",
+  "Yad {version} is ready": "يد {version} جاهزة",
+  "Yad · Listening": "يد · بيسمع",
+  "Yad · Sharing screen and microphone": "يد · بيشارك الشاشة والمايك",
+  "Yad · Working": "يد · بيشتغل",
+  "You can keep working.": "تقدر تكمّل شغلك.",
+  "You switched AI, so it checks with you before anything that matters.":
+    "غيّرت الذكاء، فبقى يسألك قبل أي حاجة مهمة.",
+  "Your AI": "الذكاء بتاعك",
+  "Your computer, by voice": "جهازك، بالكلام",
+  "Your current AI stays connected until the new one works.":
+    "الذكاء الحالي هيفضل متوصّل لحد ما الجديد يشتغل.",
+  "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Yad.":
+    "الديسكتوب بتاعك مايسمحش للتطبيقات تظبط ده. ضيف اختصار في إعدادات الكيبورد بيفتح يد.",
+  "Your own server": "السيرفر بتاعك",
+  "Your screen and requests go only to this address. Voice stays on {computer}.":
+    "شاشتك وطلباتك بيروحوا للعنوان ده بس. الصوت بيفضل على {computer}.",
+  "Your screen and voice stay here. Works offline once downloaded.":
+    "شاشتك وصوتك بيفضلوا هنا. بيشتغل من غير نت بعد التنزيل.",
+  "Your voice and screen go to {service} until you stop. This can cost money.":
+    "صوتك وشاشتك بيروحوا لـ{service} لحد ما توقف. ده ممكن يكلف فلوس.",
+  "Your voice and screen go to {service} while you talk":
+    "صوتك وشاشتك بيروحوا لـ{service} وانت بتتكلم",
+  "Your voice and the screen with the active window go to {service} until you stop.":
+    "صوتك والشاشة اللي فيها النافذة الشغالة بيروحوا لـ{service} لحد ما توقف.",
+  "Your voice and the screen with the active window go to {service} until you stop. This can cost money.":
+    "صوتك والشاشة اللي فيها النافذة الشغالة بيروحوا لـ{service} لحد ما توقف. ده ممكن يكلف فلوس.",
+  "You’re running {version}. No newer compatible download is available.":
+    "انت شغال على {version}. مفيش نسخة أحدث متوافقة.",
+  "switching keyboards": "بيغيّر الكيبورد",
+  "{app} already uses this one. Pick another.":
+    "{app} واخد ده. اختار واحد تاني.",
+  "{done} of {total} GB": "{done} من {total} جيجا",
+  "{done} of {total} MB": "{done} من {total} ميجا",
+  "{keys} allows. Esc cancels.": "{keys} بيسمح. Esc بيلغي.",
+  "{service} hears you directly while you talk.":
+    "{service} بيسمعك على طول وانت بتتكلم.",
+  "{size} GB free": "{size} جيجا فاضية",
+};
+
 const korean = {
   "Paused · Open the app in Wayland mode to type.":
     "일시 정지 · 입력하려면 앱을 Wayland 모드로 여세요.",
@@ -2765,12 +3216,18 @@ const traditionalChinese = {
 const translations = {
   __proto__: null,
   ko: korean,
+  ar: arabic,
   "zh-Hans": simplifiedChinese,
   "zh-Hant": traditionalChinese,
 };
 
+// The languages written right to left. The page turns round for these, not
+// for whatever the operating system happens to use.
+const rightToLeft = new Set(["ar"]);
+
 function language(locale) {
   if (/^ko(?:[-_]|$)/i.test(locale)) return "ko";
+  if (/^ar(?:[-_]|$)/i.test(locale)) return "ar";
   if (!/^zh(?:[-_]|$)/i.test(locale)) return "en";
   // A script subtag takes precedence over the region (e.g. zh-Hans-HK).
   return /^zh[-_](?:Hant|TW|HK|MO)(?:[-_]|$)/i.test(locale)
@@ -2792,6 +3249,9 @@ function translate(locale, text, values = {}) {
 // Text nodes are replaced without touching HTML, controls, or command values.
 function translateDocument(doc, locale) {
   doc.documentElement.lang = locale;
+  // One attribute turns the whole page: the bar, the setup window and
+  // Settings all read right to left together.
+  doc.documentElement.dir = rightToLeft.has(locale) ? "rtl" : "ltr";
   if (!Object.hasOwn(translations, locale)) return;
   const nodes = doc.createTreeWalker(doc.body, 4);
   for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
@@ -2831,6 +3291,7 @@ if (typeof module !== "undefined")
     translateDocument,
     tables: {
       ko: korean,
+      ar: arabic,
       "zh-Hans": simplifiedChinese,
       "zh-Hant": traditionalChinese,
     },

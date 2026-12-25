@@ -866,6 +866,12 @@ function change(name, value) {
   if (name === "autoListen" && value && config.voice === false)
     throw Error("Turn on Voice first.");
   write(next);
+  if (name === "language")
+    locale = language(
+      chosenLanguage() ||
+        app.getPreferredSystemLanguages()[0] ||
+        app.getLocale(),
+    );
   if (name === "oneWindow" || name === "shareControls") request = undefined;
   if (name === "automaticUpdates")
     updates.schedule(yadUpdates.selfUpdate ? value : false);
@@ -885,6 +891,10 @@ function change(name, value) {
     stop();
   refreshSettings();
   return settings();
+}
+// The language chosen in Settings, or "" to follow the system's own.
+function chosenLanguage() {
+  return config.language && config.language !== "auto" ? config.language : "";
 }
 function settings() {
   if (waylandOnly)
@@ -4295,7 +4305,9 @@ else
     startedAtLogin = login.launchedAtLogin();
     if (!waylandOnly) login.repair();
     const systemLanguages = app.getPreferredSystemLanguages();
-    locale = language(systemLanguages[0] || app.getLocale());
+    locale = language(
+      chosenLanguage() || systemLanguages[0] || app.getLocale(),
+    );
     expectLanguages(systemLanguages);
     configPath = path.join(app.getPath("userData"), "preferences.json");
     if (driver.gnome) {
