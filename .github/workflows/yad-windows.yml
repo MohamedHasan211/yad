@@ -43,7 +43,7 @@ jobs:
           }
 
       - name: Unit tests
-        run: node --test test/yad-arabic.test.js test/yad-tree.test.js test/yad-diff.test.js test/yad-verify.test.js test/yad-memory.test.js test/yad-bootstrap.test.js test/yad-updates.test.js
+        run: node --test test/yad-language.test.js test/yad-arabic.test.js test/yad-tree.test.js test/yad-diff.test.js test/yad-verify.test.js test/yad-memory.test.js test/yad-bootstrap.test.js test/yad-updates.test.js
 
       - name: Build the helpers and the speech server
         run: npm run servers
@@ -132,7 +132,9 @@ jobs:
           }
           if (-not $gone) { throw "Yad did not close within 25 seconds." }
           "closed"
-          Start-Process -FilePath $install
+          # Opened again with the debugging port on, so the next step can ask
+          # the window what it actually says instead of trusting a picture.
+          Start-Process -FilePath $install -ArgumentList '--remote-debugging-port=9222'
           Start-Sleep -Seconds 20
           if (-not (Get-Process -Name 'Yad' -ErrorAction SilentlyContinue)) { throw "Yad did not open again." }
           $again = Get-Content $prefs -Raw | ConvertFrom-Json
@@ -147,6 +149,21 @@ jobs:
             if (-not (Test-Path (Join-Path $root $needed))) { throw "Missing from the installed app: $needed" }
           }
           "all the files it needs are inside"
+
+      - name: The bar is in Arabic
+        shell: pwsh
+        run: |
+          # A screenshot shows that a window is there. It does not show which
+          # language the words are in. This asks the running window for its own
+          # text and its own direction, and fails the build unless both are
+          # Arabic and right to left.
+          for ($i = 0; $i -lt 6; $i++) {
+            node install/check-bar-text.js
+            if ($LASTEXITCODE -eq 0) { "the bar is in Arabic" ; exit 0 }
+            Start-Sleep -Seconds 5
+          }
+          Write-Host "::error::The bar did not come up in Arabic."
+          exit 1
 
       - name: A picture of the screen
         shell: pwsh
