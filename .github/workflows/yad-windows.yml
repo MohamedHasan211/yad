@@ -61,7 +61,6 @@ jobs:
         run: npx electron-builder --win nsis --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          DEBUG: electron-builder
 
       - name: Hash it
         shell: pwsh
