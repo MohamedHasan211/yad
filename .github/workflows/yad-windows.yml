@@ -12,7 +12,7 @@ name: Yad for Windows
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
           cache: npm
 
       - name: Install dependencies
@@ -57,10 +57,13 @@ jobs:
           if ($size -ne 1081140203) { throw "The speech model is $size bytes, not 1081140203." }
           "speech model ok: $size bytes"
 
+      - name: It hears Arabic
+        run: node ci/speech-check.js
+
       - name: Build Yad
         run: npx electron-builder --win nsis --publish never
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
       - name: Hash it
         shell: pwsh
